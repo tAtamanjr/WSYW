@@ -2685,3 +2685,4 @@ java.lang.NullPointerException: Cannot invoke "javax.swing.JTextField.getText()"
 2024-10-11 16:44:29,673 [INFO] ProjectBuilder:5097 - Time for Generating toolchain IDE Files: 660mS.
 2024-10-11 16:44:29,674 [INFO] ProjectBuilder:3107 - Time for Copy CMSIS : 0mS.
 2024-10-11 16:44:29,674 [INFO] ProjectBuilder:3107 - Time for Copy CMSIS : 0mS.
+2024-10-11 17:48:47,596 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 

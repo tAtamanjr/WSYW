@@ -1,0 +1,117 @@
+17:17:58 **** Incremental Build of configuration Debug for project zad3 ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "zad3.elf" @"objects.list"  -lrdimon -mcpu=cortex-m4 -T"/home/student/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw1/projekt/zad3/STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="zad3.map" -Wl,--gc-sections -static -specs=rdimon.specs --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: zad3.elf
+ 
+arm-none-eabi-size  zad3.elf 
+arm-none-eabi-objdump -h -S zad3.elf  > "zad3.list"
+   text	   data	    bss	    dec	    hex	filename
+  10812	    112	   2080	  13004	   32cc	zad3.elf
+Finished building: default.size.stdout
+ 
+Finished building: zad3.list
+ 
+17:18:07 **** Incremental Build of configuration Debug for project zad3 ****
+make -j4 all 
+arm-none-eabi-size  zad3.elf 
+   text	   data	    bss	    dec	    hex	filename
+  10812	    112	   2080	  13004	   32cc	zad3.elf
+Finished building: default.size.stdout
+ 
+17:20:22 **** Incremental Build of configuration Debug for project zad3 ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "zad3.elf" @"objects.list"  -lrdimon -mcpu=cortex-m4 -T"/home/student/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw1/projekt/zad3/STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="zad3.map" -Wl,--gc-sections -static -specs=rdimon.specs --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: zad3.elf
+ 
+arm-none-eabi-size  zad3.elf 
+arm-none-eabi-objdump -h -S zad3.elf  > "zad3.list"
+   text	   data	    bss	    dec	    hex	filename
+  13768	    116	   2084	  15968	   3e60	zad3.elf
+Finished building: default.size.stdout
+ 
+Finished building: zad3.list
+ 
+17:22:11 **** Incremental Build of configuration Debug for project zad3 ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f4xx_it.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f4xx_it.d" -MT"Core/Src/stm32f4xx_it.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/stm32f4xx_it.o"
+../Core/Src/stm32f4xx_it.c: In function 'EXTI0_IRQHandler':
+../Core/Src/stm32f4xx_it.c:212:9: warning: implicit declaration of function 'toggle' [-Wimplicit-function-declaration]
+  212 |         toggle();
+      |         ^~~~~~
+arm-none-eabi-gcc -o "zad3.elf" @"objects.list"  -lrdimon -mcpu=cortex-m4 -T"/home/student/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw1/projekt/zad3/STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="zad3.map" -Wl,--gc-sections -static -specs=rdimon.specs --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: zad3.elf
+ 
+arm-none-eabi-size  zad3.elf 
+arm-none-eabi-objdump -h -S zad3.elf  > "zad3.list"
+   text	   data	    bss	    dec	    hex	filename
+  14204	    116	   2084	  16404	   4014	zad3.elf
+Finished building: default.size.stdout
+ 
+Finished building: zad3.list
+ 
+17:24:01 **** Incremental Build of configuration Debug for project zad3 ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "zad3.elf" @"objects.list"  -lrdimon -mcpu=cortex-m4 -T"/home/student/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw1/projekt/zad3/STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="zad3.map" -Wl,--gc-sections -static -specs=rdimon.specs --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: zad3.elf
+ 
+arm-none-eabi-size  zad3.elf 
+arm-none-eabi-objdump -h -S zad3.elf  > "zad3.list"
+   text	   data	    bss	    dec	    hex	filename
+  14244	    116	   2084	  16444	   403c	zad3.elf
+Finished building: default.size.stdout
+ 
+Finished building: zad3.list
+ 
+17:25:10 **** Incremental Build of configuration Debug for project zad3 ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:86:11: warning: passing argument 1 of 'fprintf' from incompatible pointer type [-Wincompatible-pointer-types]
+   86 |   fprintf("Stany LED\n");
+      |           ^~~~~~~~~~~~~
+      |           |
+      |           char *
+In file included from ../Core/Src/main.c:24:
+/home/student/st/stm32cubeide_1.16.1/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.linux64_1.0.200.202406132123/tools/arm-none-eabi/include/stdio.h:202:18: note: expected 'FILE * restrict' but argument is of type 'char *'
+  202 | int     fprintf (FILE *__restrict, const char *__restrict, ...)
+      |                  ^
+../Core/Src/main.c:86:3: error: too few arguments to function 'fprintf'
+   86 |   fprintf("Stany LED\n");
+      |   ^~~~~~~
+/home/student/st/stm32cubeide_1.16.1/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.linux64_1.0.200.202406132123/tools/arm-none-eabi/include/stdio.h:202:9: note: declared here
+  202 | int     fprintf (FILE *__restrict, const char *__restrict, ...)
+      |         ^~~~~~~
+make: *** [Core/Src/subdir.mk:31: Core/Src/main.o] Error 1
+"make -j4 all" terminated with exit code 2. Build might be incomplete.
+17:25:25 **** Incremental Build of configuration Debug for project zad3 ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "zad3.elf" @"objects.list"  -lrdimon -mcpu=cortex-m4 -T"/home/student/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw1/projekt/zad3/STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="zad3.map" -Wl,--gc-sections -static -specs=rdimon.specs --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: zad3.elf
+ 
+arm-none-eabi-size  zad3.elf 
+arm-none-eabi-objdump -h -S zad3.elf  > "zad3.list"
+   text	   data	    bss	    dec	    hex	filename
+  14272	    116	   2084	  16472	   4058	zad3.elf
+Finished building: default.size.stdout
+ 
+Finished building: zad3.list
+ 
+17:26:24 **** Incremental Build of configuration Debug for project zad3 ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "zad3.elf" @"objects.list"  -lrdimon -mcpu=cortex-m4 -T"/home/student/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw1/projekt/zad3/STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="zad3.map" -Wl,--gc-sections -static -specs=rdimon.specs --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: zad3.elf
+ 
+arm-none-eabi-size  zad3.elf 
+arm-none-eabi-objdump -h -S zad3.elf  > "zad3.list"
+   text	   data	    bss	    dec	    hex	filename
+  14272	    116	   2084	  16472	   4058	zad3.elf
+Finished building: default.size.stdout
+ 
+Finished building: zad3.list
+ 

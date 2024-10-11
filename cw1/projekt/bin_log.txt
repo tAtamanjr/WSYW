@@ -1,0 +1,249 @@
+Stany LED
+
+Log numer: 1
+O R B G
+1 0 1 0
+
+Log numer: 2
+O R B G
+0 1 0 0
+
+Log numer: 3
+O R B G
+1 1 1 0
+
+Log numer: 4
+O R B G
+0 1 1 0
+
+Log numer: 5
+O R B G
+1 0 1 0
+
+Log numer: 6
+O R B G
+0 1 0 0
+
+Log numer: 7
+O R B G
+1 1 1 0
+
+Log numer: 8
+O R B G
+1 0 0 0
+
+Log numer: 9
+O R B G
+0 0 1 0
+
+Log numer: 10
+O R B G
+1 1 0 0
+
+Log numer: 11
+O R B G
+0 1 1 0
+
+Log numer: 12
+O R B G
+0 0 0 0
+
+Log numer: 13
+O R B G
+1 0 1 0
+
+Log numer: 14
+O R B G
+0 1 0 0
+
+Log numer: 15
+O R B G
+1 1 1 0
+
+Log numer: 16
+O R B G
+1 0 0 0
+
+Log numer: 17
+O R B G
+0 0 0 1
+
+Log numer: 18
+O R B G
+1 0 1 0
+
+Log numer: 19
+O R B G
+0 1 0 0
+
+Log numer: 20
+O R B G
+1 1 1 0
+
+Log numer: 21
+O R B G
+1 0 0 0
+
+Log numer: 22
+O R B G
+0 0 1 0
+
+Log numer: 23
+O R B G
+1 1 0 0
+
+Log numer: 24
+O R B G
+0 1 1 0
+
+Log numer: 25
+O R B G
+0 0 0 0
+
+Log numer: 26
+O R B G
+1 0 1 0
+
+Log numer: 27
+O R B G
+0 1 0 0
+
+Log numer: 28
+O R B G
+1 1 1 0
+
+Log numer: 29
+O R B G
+1 0 0 0
+
+Log numer: 30
+O R B G
+0 0 1 0
+
+Log numer: 31
+O R B G
+1 1 0 0
+
+Log numer: 32
+O R B G
+0 1 1 0
+
+Log numer: 33
+O R B G
+0 0 0 0
+
+Log numer: 34
+O R B G
+1 0 1 0
+
+Log numer: 35
+O R B G
+0 1 0 0
+
+Log numer: 36
+O R B G
+1 1 1 0
+
+Log numer: 37
+O R B G
+1 0 0 0
+
+Log numer: 38
+O R B G
+0 0 1 0
+
+Log numer: 39
+O R B G
+1 1 0 0
+
+Log numer: 40
+O R B G
+0 1 1 0
+
+Log numer: 41
+O R B G
+0 0 0 0
+
+Log numer: 42
+O R B G
+1 0 1 0
+
+Log numer: 43
+O R B G
+0 1 0 0
+
+Log numer: 44
+O R B G
+1 1 1 0
+
+Log numer: 45
+O R B G
+1 0 0 0
+
+Log numer: 46
+O R B G
+0 0 1 0
+
+Log numer: 47
+O R B G
+1 1 0 0
+
+Log numer: 48
+O R B G
+0 1 1 0
+
+Log numer: 49
+O R B G
+0 0 0 0
+
+Log numer: 50
+O R B G
+1 0 1 0
+
+Log numer: 51
+O R B G
+0 1 0 0
+
+Log numer: 52
+O R B G
+1 1 1 0
+
+Log numer: 53
+O R B G
+1 0 0 0
+
+Log numer: 54
+O R B G
+0 0 1 0
+
+Log numer: 55
+O R B G
+1 1 0 0
+
+Log numer: 56
+O R B G
+0 1 1 0
+
+Log numer: 57
+O R B G
+0 0 0 0
+
+Log numer: 58
+O R B G
+1 0 1 0
+
+Log numer: 59
+O R B G
+0 1 0 0
+
+Log numer: 60
+O R B G
+1 1 1 0
+
+Log numer: 61
+O R B G
+1 0 0 0
+
+Log numer: 62
+O R B G
+0 0 1 0

@@ -43,6 +43,7 @@
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
 	unsigned int before_counter;
+	unsigned int result;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -208,11 +209,48 @@ void EXTI0_IRQHandler(void)
   /* USER CODE END EXTI0_IRQn 0 */
   HAL_GPIO_EXTI_IRQHandler(Button_Pin);
   /* USER CODE BEGIN EXTI0_IRQn 1 */
-  before counter = counter;
+  before_counter = counter;
 	toggle();
 	if (counter != 0) counter--;
 	toggle();
-	printf("Przycisk wcisniety/odcisniety\n");
+	result = before_counter ^ counter;
+	printf("%d\n%d\n%d\n", before_counter, counter, result);
+	if (result & 0b0001) {
+		if (counter & 0b0001) {
+			printf("Green diode turned on\n");
+		}
+		else {
+			printf("Green diode turned off\n");
+		}
+	}
+
+	if (result & 0b0010) {
+		if (counter & 0b0010) {
+					printf("Blue diode turned on\n");
+				}
+				else {
+					printf("Blue diode turned off\n");
+				}
+	}
+
+	if (result & 0b0100) {
+		if (counter & 0b0100) {
+					printf("Red diode turned on\n");
+				}
+				else {
+					printf("Red diode turned off\n");
+				}
+	}
+
+		if (result & 0b1000) {
+			if (counter & 0b1000) {
+						printf("Orange diode turned on\n");
+					}
+					else {
+						printf("Orange diode turned off\n");
+					}
+		}
+
 
   /* USER CODE END EXTI0_IRQn 1 */
 }

@@ -330,8 +330,8 @@ void toggle() {
 	}
 
 	if (counter & 0b1000) {
-			HAL_GPIO_TogglePin(Orange_GPIO_Port, Orange_Pin);
-		}
+		HAL_GPIO_TogglePin(Orange_GPIO_Port, Orange_Pin);
+	}
 }
 
 void write_log() {

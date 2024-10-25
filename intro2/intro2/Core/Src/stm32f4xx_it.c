@@ -20,6 +20,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "stm32f4xx_it.h"
+#include <stdio.h>
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /* USER CODE END Includes */
@@ -251,7 +252,12 @@ void TIM2_IRQHandler(void)
   /* USER CODE END TIM2_IRQn 0 */
   HAL_TIM_IRQHandler(&htim2);
   /* USER CODE BEGIN TIM2_IRQn 1 */
-
+  printf("CCR: %ld\n", TIM2->CCR4);
+  if (TIM2->CCR4 > 15) {
+	  if (active = 1) {
+		  printf("%ld\n", TIM2->CNT);
+	  }
+  }
   /* USER CODE END TIM2_IRQn 1 */
 }
 

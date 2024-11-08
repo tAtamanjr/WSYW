@@ -204,10 +204,18 @@ void SysTick_Handler(void)
 void TIM2_IRQHandler(void)
 {
   /* USER CODE BEGIN TIM2_IRQn 0 */
-
+	HAL_GPIO_TogglePin(Red_GPIO_Port, Red_Pin);
   /* USER CODE END TIM2_IRQn 0 */
-  HAL_TIM_IRQHandler(&htim2);
+	HAL_TIM_IRQHandler(&htim2);
   /* USER CODE BEGIN TIM2_IRQn 1 */
+
+  //printf("CCR: %ld\n", TIM2->CCR4);
+    if (TIM2->CCR4 > 15) {
+  	  if (active = 1) {
+  		  printf("%ld\n", TIM2->CNT);
+  		  active = 0;
+  	  }
+    }
 
   /* USER CODE END TIM2_IRQn 1 */
 }

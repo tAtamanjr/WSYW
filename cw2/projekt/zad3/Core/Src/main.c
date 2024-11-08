@@ -111,12 +111,12 @@ int main(void)
 	  time = rand() % (MIN - MAX + 1) + MIN;
 	  active = 0;
 	  HAL_GPIO_TogglePin(Red_GPIO_Port, Red_Pin);
-	  printf("Time: %ld\n", time);
-	  HAL_Delay(time);
+	  //printf("Time: %ld\n", time);
 	  HAL_GPIO_TogglePin(Red_GPIO_Port, Red_Pin);
 	  active = 1;
-	  TIM2->CNT = 0;
+	  TIM1->CNT = 0;
 	  HAL_Delay(time);
+	  printf("Time: %ld ms\n", TIM1->CNT);
 
 	  //printf("%ld\n", TIM2->CCR4);
 
@@ -190,7 +190,7 @@ static void MX_TIM1_Init(void)
   htim1.Instance = TIM1;
   htim1.Init.Prescaler = 999;
   htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim1.Init.Period = 1000;
+  htim1.Init.Period = 65535;
   htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim1.Init.RepetitionCounter = 0;
   htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;

@@ -1,0 +1,10 @@
+16:15:50 **** Incremental Build of configuration Debug for project zad1 ****
+make -j4 all 
+arm-none-eabi-size  zad1.elf 
+   text	   data	    bss	    dec	    hex	filename
+  15132	    112	   2168	  17412	   4404	zad1.elf
+Finished building: default.size.stdout
+ 
+
+16:15:50 Build Finished. 0 errors, 0 warnings. (took 546ms)
+

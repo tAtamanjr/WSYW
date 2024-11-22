@@ -1,0 +1,10 @@
+17:26:08 **** Incremental Build of configuration Debug for project intro4 ****
+make -j4 all 
+arm-none-eabi-size  intro4.elf 
+   text	   data	    bss	    dec	    hex	filename
+  18952	    112	   2320	  21384	   5388	intro4.elf
+Finished building: default.size.stdout
+ 
+
+17:26:08 Build Finished. 0 errors, 0 warnings. (took 540ms)
+

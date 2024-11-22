@@ -1,0 +1,48 @@
+17:25:53 **** Incremental Build of configuration Debug for project intro4 ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:111:29: warning: passing argument 2 of 'HAL_ADC_Start_DMA' from incompatible pointer type [-Wincompatible-pointer-types]
+  111 |   HAL_ADC_Start_DMA(&hadc1, &data, 16);
+      |                             ^~~~~
+      |                             |
+      |                             uint16_t (*)[16] {aka short unsigned int (*)[16]}
+In file included from ../Core/Inc/stm32f4xx_hal_conf.h:295,
+                 from ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:29,
+                 from ../Core/Inc/main.h:30,
+                 from ../Core/Src/main.c:20:
+../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_adc.h:594:72: note: expected 'uint32_t *' {aka 'long unsigned int *'} but argument is of type 'uint16_t (*)[16]' {aka 'short unsigned int (*)[16]'}
+  594 | HAL_StatusTypeDef HAL_ADC_Start_DMA(ADC_HandleTypeDef *hadc, uint32_t *pData, uint32_t Length);
+      |                                                              ~~~~~~~~~~^~~~~
+../Core/Src/main.c:163:35: warning: format '%lu' expects argument of type 'long unsigned int', but argument 2 has type 'int' [-Wformat=]
+  163 |                   printf("Data: %lu \t", data[i]);
+      |                                 ~~^      ~~~~~~~
+      |                                   |          |
+      |                                   |          int
+      |                                   long unsigned int
+      |                                 %u
+arm-none-eabi-gcc -o "intro4.elf" @"objects.list"  -lrdimon -mcpu=cortex-m4 -T"/home/student/wsyw24z-oleksandr_bolbat-szymon_bartosik/intro4/intro4/STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="intro4.map" -Wl,--gc-sections -static -specs=rdimon.specs --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: intro4.elf
+ 
+arm-none-eabi-size  intro4.elf 
+arm-none-eabi-objdump -h -S intro4.elf  > "intro4.list"
+   text	   data	    bss	    dec	    hex	filename
+  18952	    112	   2320	  21384	   5388	intro4.elf
+Finished building: default.size.stdout
+ 
+Finished building: intro4.list
+ 
+17:25:57 **** Incremental Build of configuration Debug for project intro4 ****
+make -j4 all 
+arm-none-eabi-size  intro4.elf 
+   text	   data	    bss	    dec	    hex	filename
+  18952	    112	   2320	  21384	   5388	intro4.elf
+Finished building: default.size.stdout
+ 
+17:26:08 **** Incremental Build of configuration Debug for project intro4 ****
+make -j4 all 
+arm-none-eabi-size  intro4.elf 
+   text	   data	    bss	    dec	    hex	filename
+  18952	    112	   2320	  21384	   5388	intro4.elf
+Finished building: default.size.stdout
+ 

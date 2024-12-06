@@ -1,0 +1,17 @@
+17:21:57 **** Incremental Build of configuration Debug for project int5 ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "int5.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/student/wsyw24z-oleksandr_bolbat-szymon_bartosik/intro5/int5/STM32F411VETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="int5.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: int5.elf
+ 
+arm-none-eabi-size  int5.elf 
+arm-none-eabi-objdump -h -S int5.elf  > "int5.list"
+   text	   data	    bss	    dec	    hex	filename
+   8468	     12	   1604	  10084	   2764	int5.elf
+Finished building: default.size.stdout
+ 
+Finished building: int5.list
+ 
+
+17:21:58 Build Finished. 0 errors, 0 warnings. (took 749ms)
+

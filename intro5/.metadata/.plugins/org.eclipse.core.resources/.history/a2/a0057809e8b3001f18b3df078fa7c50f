@@ -1,0 +1,677 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file           : main.c
+  * @brief          : Main program body
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2024 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+/* Includes ------------------------------------------------------------------*/
+#include "main.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+
+/* USER CODE BEGIN PV */
+
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+/* USER CODE BEGIN PFP */
+
+/* USER CODE END PFP */
+
+/* Private user code ---------------------------------------------------------*/
+/* USER CODE BEGIN 0 */
+
+/* USER CODE END 0 */
+
+/**
+  * @brief  The application entry point.
+  * @retval int
+  */
+int main(void)
+{
+
+  /* USER CODE BEGIN 1 */
+
+  /* USER CODE END 1 */
+
+  /* MCU Configuration--------------------------------------------------------*/
+
+  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  HAL_Init();
+
+  /* USER CODE BEGIN Init */
+
+  /* USER CODE END Init */
+
+  /* Configure the system clock */
+  SystemClock_Config();
+
+  /* USER CODE BEGIN SysInit */
+
+  /* USER CODE END SysInit */
+
+  /* Initialize all configured peripherals */
+  MX_GPIO_Init();
+  /* USER CODE BEGIN 2 */
+
+  /* USER CODE END 2 */
+
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
+  {
+	  HAL_GPIO_TogglePin(B_GPIO_Port, B_Pin);
+	  HAL_Delay(2000);
+	  HAL_GPIO_TogglePin(R_GPIO_Port, R_Pin);
+	  HAL_Delay(2000);
+	  HAL_GPIO_TogglePin(O_GPIO_Port, O_Pin);
+	  HAL_Delay(2000);
+	  HAL_GPIO_TogglePin(G_GPIO_Port, G_Pin);
+	  HAL_Delay(2000);
+
+	  HAL_SuspendTick();
+	  HAL_PWR_EnterSLEEPMode(PWR_MAINREGULATOR_ON, PWR_SLEEPENTRY_WFI);
+
+	  Wakeup
+
+	  As mentioned above, I have entered the SLEEP MODE using the WFI instruction, so the device will wakeup whenever any interrupt is triggered.
+
+	  void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+	  {
+	    HAL_ResumeTick();
+	  }
+
+	  Inside the callback function we can resume the systick, so that we can use the delay function again for the rest of the code.
+
+	  SLEEPONEXIT
+
+	  This is another feature available in SLEEP MODE, where the MCU will wake up when the interrupt is triggered, it will process the ISR, and go back to sleep when the ISR exits. This is useful when we want the controller to run only in the interrupt mode.
+
+	  HAL_PWR_EnableSleepOnExit ();
+
+	  The above function must be called before going into the SLEEP MODE to activate the sleeponexit feature. We can disable it by calling
+
+	  HAL_PWR_DisableSleepOnExit ();
+
+	  The entire code for the SLEEP MODE, with SLEEPONEXIT feature is shown below
+
+	  main function
+	  uint8_t Rx_data;
+
+	  void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+	  {
+	      HAL_UART_Receive_IT(huart, &Rx_data, 1);
+	      str = "WakeUP from SLEEP by UART\r\n";
+	      HAL_UART_Transmit(&huart2, (uint8_t *)str, strlen (str), HAL_MAX_DELAY);
+	  }
+
+	  void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+	  {
+	      str = "WakeUP from SLEEP by EXTI\r\n";
+	      HAL_UART_Transmit(&huart2, (uint8_t *)str, strlen (str), HAL_MAX_DELAY);
+	      HAL_PWR_DisableSleepOnExit ();
+	  }
+
+
+	  int main ()
+	  {
+	   ......
+	   ......
+	   HAL_UART_Receive_IT(&huart2, &Rx_data, 1);
+	   while (1)
+	    {
+	      /* USER CODE END WHILE */
+
+	      /* USER CODE BEGIN 3 */
+
+	  	  str = "Going into SLEEP MODE in 5 seconds\r\n";
+	  	  HAL_UART_Transmit(&huart2, (uint8_t *)str, strlen (str), HAL_MAX_DELAY);
+
+	  	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 1);
+	    	  HAL_Delay(5000);
+
+	  /*    Suspend Tick increment to prevent wakeup by Systick interrupt.
+	  	  Otherwise the Systick interrupt will wake up the device within 1ms (HAL time base)
+	  */
+	  	  HAL_SuspendTick();
+
+	  	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, 0);  // Just to indicate that the sleep mode is activated
+
+	  	  HAL_PWR_EnableSleepOnExit ();
+
+	  //	  Enter Sleep Mode , wake up is done once User push-button is pressed
+	  	  HAL_PWR_EnterSLEEPMode(PWR_MAINREGULATOR_ON, PWR_SLEEPENTRY_WFI);
+
+
+
+	  //	  Resume Tick interrupt if disabled prior to sleep mode entry
+	  	  HAL_ResumeTick();
+
+	  	  str = "WakeUP from SLEEP\r\n";
+	  	  HAL_UART_Transmit(&huart2, (uint8_t *)str, strlen (str), HAL_MAX_DELAY);
+
+	  	  for (int i=0; i<20; i++)
+	  	  {
+	  		  HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+	  		  HAL_Delay(100);
+	  	  }
+
+	    }
+	  }
+
+	  Below is the result of the above code.
+	  sleep mode resultsleep mode result
+
+	  Basically, when the MCU wakes up because of the UART interrupt, it goes back to sleep after processing the ISR (i.e after printing the string), but when it wakes up due to the EXTI, the SLEEPONEXIT is disabled, and rest of the main function is executed as usual.
+	  Check out the Video Below
+
+	  STOP MODE
+
+	  In Stop mode, all clocks in the 1.2 V domain are stopped, the PLLs, the HSI and the HSE RC oscillators are disabled. Internal SRAM and register contents are preserved. STOP MODE have may different categories depending on what should be turned off. Below is the picture from the STM32F446RE reference manual
+	  stop mode f4
+	  Entry
+
+	  Just like sleep mode, In order to enter the STOP MODE, we must disable the systick interrupt, or else this interrupt will wake the MCU every time the interrupt gets triggered.
+
+	  HAL_SuspendTick();
+
+	  Next, we will enter the sleep mode by executing the WFI (Wait For Interrupt), or WFE (Wait For Event) instructions. If the WFI instruction was used to enter the STOP MODE, EXTI, Independent watchdog (IWDG), or RTC can wake up the device. Also I am using the first mode as shown in the picture above i.e. The main Regulator will be turned off and only the LOW Power Regulator will be running.
+
+	  HAL_PWR_EnterSTOPMode(PWR_LOWPOWERREGULATOR_ON, PWR_STOPENTRY_WFI);
+
+	  Wakeup
+
+	  As mentioned above, I have entered the STOP MODE using the WFI instruction, so the device will wakeup whenever any interrupt is triggered by an EXTI, Independent watchdog (IWDG), or RTC.
+
+	  We must reconfigure the SYSTEM CLOCKS after wakeup, as they were disabled when entering the STOP MODE. Also don’t forget to resume the systick.
+
+	  void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+	  {
+	    if(GPIO_Pin == GPIO_PIN_13)
+	    {
+	  	  SystemClock_Config ();
+	  	  HAL_ResumeTick();
+	    }
+	  }
+
+	  SLEEPONEXIT
+
+	  SleeponExit works the same way as it does for the SLEEP mode. You can check the implementation above under the SLEEP mode.
+
+	  The entire code for STOP MODE is as shown below
+
+	  main function
+	  void HAL_RTCEx_WakeUpTimerEventCallback(RTC_HandleTypeDef *hrtc)
+	  {
+	  	SystemClock_Config ();
+	  	HAL_ResumeTick();
+	  	char *str = "WAKEUP FROM RTC\n NOW GOING IN STOP MODE AGAIN\n\n";
+	  	HAL_UART_Transmit(&huart2, (uint8_t *) str, strlen (str), HAL_MAX_DELAY);
+
+	  }
+
+	  void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+	  {
+	    if(GPIO_Pin == GPIO_PIN_13)
+	    {
+	  	  SystemClock_Config ();
+	  	  HAL_ResumeTick();
+	  	  char *str = "WAKEUP FROM EXTII\n\n";
+	  	  HAL_UART_Transmit(&huart2, (uint8_t *) str, strlen (str), HAL_MAX_DELAY);
+	  	  HAL_PWR_DisableSleepOnExit();
+	    }
+	  }
+
+	  int main ()
+	  {
+	   .......
+	   .......
+	   .......
+	    /*## Configure the Wake up timer ###########################################*/
+	    /*  RTC Wake-up Interrupt Generation:
+	        Wake-up Time Base = (RTC_WAKEUPCLOCK_RTCCLK_DIV /(LSI))
+	        ==> WakeUpCounter = Wake-up Time / Wake-up Time Base
+
+	        To configure the wake up timer to 20s the WakeUpCounter is set to 0xA017:
+	          RTC_WAKEUPCLOCK_RTCCLK_DIV = RTCCLK_Div16 = 16
+	          Wake-up Time Base = 16 /(32KHz) = 0.0005 seconds
+	          ==> WakeUpCounter = ~10s/0.0005s = 20000 = 0x4E20 */
+
+	    HAL_RTCEx_SetWakeUpTimer_IT(&hrtc, 0x4E20, RTC_WAKEUPCLOCK_RTCCLK_DIV16);
+
+
+	    /****** Suspend the Ticks before entering the STOP mode or else this can wake the device up **********/
+	    HAL_SuspendTick();
+
+	    HAL_PWR_EnableSleepOnExit();
+
+	    /* Enter Stop Mode */
+	    HAL_PWR_EnterSTOPMode(PWR_LOWPOWERREGULATOR_ON, PWR_STOPENTRY_WFI);
+
+
+	    HAL_RTCEx_DeactivateWakeUpTimer(&hrtc);
+
+	    for (int i=0; i<10; i++)
+	    {
+	    	  HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+	    	  HAL_Delay(1000);
+	    }
+
+	   while (1)
+	    {
+	      .....
+	    }
+	  }
+
+	  The RTC Setup is very long, and it is explained in the VIDEO. DO check the video below to understand it.
+	  stop mode working
+
+	  When the MCU enters the STOP MODE, it can be woken up by either RTC periodic trigger, or by EXTI line. When the former wakes the MCU, the interrupt is processed, where it will print the string, and than goes back in the STOP MODE. Whereas, when the EXTI line wakes the device, the sleeponexit will be disabled, and the main loop will run.
+	  Check out the Video Below
+
+	  STANDBY MODE
+
+	  The Standby mode allows to achieve the lowest power consumption. It is based on the Cortex®-M4 with FPU deepsleep mode, with the voltage regulator disabled. The 1.2 V domain is consequently powered off. The PLLs, the HSI oscillator and the HSE oscillator are also switched off.
+	  Entry
+
+	  Before entering the STANDBY MODE, we must disable the wakeup flags as shown below
+
+	     /* Clear the WU FLAG */
+	    __HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
+
+	     /* clear the RTC Wake UP (WU) flag */
+	    __HAL_RTC_WAKEUPTIMER_CLEAR_FLAG(&hrtc, RTC_FLAG_WUTF);
+
+	  Next, enable the wakeup pin, or the RTC periodic wakeup (if you want to use RTC)
+
+	     /* Enable the WAKEUP PIN */
+	    HAL_PWR_EnableWakeUpPin(PWR_WAKEUP_PIN1);
+
+	    /* enable the RTC Wakeup */
+	      /*  RTC Wake-up Interrupt Generation:
+	        Wake-up Time Base = (RTC_WAKEUPCLOCK_RTCCLK_DIV /(LSI))
+	        ==> WakeUpCounter = Wake-up Time / Wake-up Time Base
+
+	        To configure the wake up timer to 5s the WakeUpCounter is set to 0x2710:
+	        RTC_WAKEUPCLOCK_RTCCLK_DIV = RTCCLK_Div16 = 16
+	        Wake-up Time Base = 16 /(32KHz) = 0.0005 seconds
+	        ==> WakeUpCounter = ~5s/0.0005s = 20000 = 0x2710
+	      */
+	    if (HAL_RTCEx_SetWakeUpTimer_IT(&hrtc, 0x2710, RTC_WAKEUPCLOCK_RTCCLK_DIV16) != HAL_OK)
+	    {
+	      Error_Handler();
+	    }
+
+	  and finally enter the STANDBY MODE
+
+	  HAL_PWR_EnterSTANDBYMode();
+
+	  Wakeup
+
+	  The standby wakeup is same as a system RESET. The entire code runs from the beginning just as if it was a RESET. The only difference between a reset and a STANDBY wakeup is that, when the MCU wakesup, The SBF status flag in the PWR power control/status register (PWR_CSR) is set. The wakeup can be triggered by WKUP pin rising edge, RTC alarm (Alarm A and Alarm B), RTC wakeup, tamper event, time stamp event, external reset in NRST pin, IWDG reset.
+
+	  The entire code for the STANDBY MODE is as shown below
+
+	  main function
+	  int main ()
+	  {
+	   ..............
+	   .............
+	    if (__HAL_PWR_GET_FLAG(PWR_FLAG_SB) != RESET)
+	    {
+	  	  __HAL_PWR_CLEAR_FLAG(PWR_FLAG_SB);  // clear the flag
+
+	  	  /** display  the string **/
+	  	  char *str = "Wakeup from the STANDBY MODE\n\n";
+	  	  HAL_UART_Transmit(&huart2, (uint8_t *)str, strlen (str), HAL_MAX_DELAY);
+
+	  	  /** Blink the LED **/
+	  	  for (int i=0; i<20; i++)
+	  	  {
+	  		  HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+	  		  HAL_Delay(200);
+	  	  }
+
+	  	  /** Disable the WWAKEUP PIN **/
+	  	  HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN1);  // disable PA0
+
+	  	  /** Deactivate the RTC wakeup  **/
+	  	  HAL_RTCEx_DeactivateWakeUpTimer(&hrtc);
+	    }
+
+
+	    /** Now enter the standby mode **/
+	     /* Clear the WU FLAG */
+	    __HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
+
+	     /* clear the RTC Wake UP (WU) flag */
+	    __HAL_RTC_WAKEUPTIMER_CLEAR_FLAG(&hrtc, RTC_FLAG_WUTF);
+
+	     /* Display the string */
+	    char *str = "About to enter the STANDBY MODE\n\n";
+	    HAL_UART_Transmit(&huart2, (uint8_t *)str, strlen (str), HAL_MAX_DELAY);
+
+	     /* Blink the LED */
+	    for (int i=0; i<5; i++)
+	    {
+	  	  HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+	  	  HAL_Delay(750);
+	    }
+
+	     /* Enable the WAKEUP PIN */
+	    HAL_PWR_EnableWakeUpPin(PWR_WAKEUP_PIN1);
+
+	    /* enable the RTC Wakeup */
+	      /*  RTC Wake-up Interrupt Generation:
+	        Wake-up Time Base = (RTC_WAKEUPCLOCK_RTCCLK_DIV /(LSI))
+	        ==> WakeUpCounter = Wake-up Time / Wake-up Time Base
+
+	        To configure the wake up timer to 5s the WakeUpCounter is set to 0x2710:
+	        RTC_WAKEUPCLOCK_RTCCLK_DIV = RTCCLK_Div16 = 16
+	        Wake-up Time Base = 16 /(32KHz) = 0.0005 seconds
+	        ==> WakeUpCounter = ~5s/0.0005s = 20000 = 0x2710
+	      */
+	    if (HAL_RTCEx_SetWakeUpTimer_IT(&hrtc, 0x2710, RTC_WAKEUPCLOCK_RTCCLK_DIV16) != HAL_OK)
+	    {
+	      Error_Handler();
+	    }
+
+	     /* one last string to be sure */
+	    char *str2 = "STANDBY MODE is ON\n\n";
+	    HAL_UART_Transmit(&huart2, (uint8_t *)str2, strlen (str2), HAL_MAX_DELAY);
+
+	     /* Finally enter the standby mode */
+	    HAL_PWR_EnterSTANDBYMode();
+
+
+	    /* USER CODE END 2 */
+
+	    /* Infinite loop */
+	    /* USER CODE BEGIN WHILE */
+	    while (1)
+	    {
+	      /* USER CODE END WHILE */
+
+	      /* USER CODE BEGIN 3 */
+	    }
+	    /* USER CODE END 3 */
+	  }
+
+	  standby mode
+
+	  Check out the Video Below
+	  DOWNLOAD SECTION
+
+	  Info
+
+	  You can help with the development by DONATING Below.
+	  To download the project, click the DOWNLOAD button.
+	  DOWNLOAD
+
+	  DONATE
+
+
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+  }
+  /* USER CODE END 3 */
+}
+
+/**
+  * @brief System Clock Configuration
+  * @retval None
+  */
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /** Configure the main internal regulator output voltage
+  */
+  __HAL_RCC_PWR_CLK_ENABLE();
+  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+
+  /** Initializes the RCC Oscillators according to the specified parameters
+  * in the RCC_OscInitTypeDef structure.
+  */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+  RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+  RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+  RCC_OscInitStruct.PLL.PLLM = 8;
+  RCC_OscInitStruct.PLL.PLLN = 64;
+  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
+  RCC_OscInitStruct.PLL.PLLQ = 8;
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Initializes the CPU, AHB and APB buses clocks
+  */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+                              |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV4;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+
+/**
+  * @brief GPIO Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_GPIO_Init(void)
+{
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+/* USER CODE BEGIN MX_GPIO_Init_1 */
+/* USER CODE END MX_GPIO_Init_1 */
+
+  /* GPIO Ports Clock Enable */
+  __HAL_RCC_GPIOE_CLK_ENABLE();
+  __HAL_RCC_GPIOC_CLK_ENABLE();
+  __HAL_RCC_GPIOH_CLK_ENABLE();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
+  __HAL_RCC_GPIOD_CLK_ENABLE();
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(CS_I2C_SPI_GPIO_Port, CS_I2C_SPI_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(OTG_FS_PowerSwitchOn_GPIO_Port, OTG_FS_PowerSwitchOn_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOD, G_Pin|O_Pin|R_Pin|B_Pin
+                          |Audio_RST_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin : PE2 */
+  GPIO_InitStruct.Pin = GPIO_PIN_2;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : CS_I2C_SPI_Pin */
+  GPIO_InitStruct.Pin = CS_I2C_SPI_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(CS_I2C_SPI_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : PE4 PE5 MEMS_INT2_Pin */
+  GPIO_InitStruct.Pin = GPIO_PIN_4|GPIO_PIN_5|MEMS_INT2_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_EVT_RISING;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : OTG_FS_PowerSwitchOn_Pin */
+  GPIO_InitStruct.Pin = OTG_FS_PowerSwitchOn_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(OTG_FS_PowerSwitchOn_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PDM_OUT_Pin */
+  GPIO_InitStruct.Pin = PDM_OUT_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Alternate = GPIO_AF5_SPI2;
+  HAL_GPIO_Init(PDM_OUT_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : PA0 */
+  GPIO_InitStruct.Pin = GPIO_PIN_0;
+  GPIO_InitStruct.Mode = GPIO_MODE_EVT_RISING;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : I2S3_WS_Pin */
+  GPIO_InitStruct.Pin = I2S3_WS_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Alternate = GPIO_AF6_SPI3;
+  HAL_GPIO_Init(I2S3_WS_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : SPI1_SCK_Pin SPI1_MISO_Pin SPI1_MOSI_Pin */
+  GPIO_InitStruct.Pin = SPI1_SCK_Pin|SPI1_MISO_Pin|SPI1_MOSI_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+  GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : CLK_IN_Pin PB12 */
+  GPIO_InitStruct.Pin = CLK_IN_Pin|GPIO_PIN_12;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Alternate = GPIO_AF5_SPI2;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : G_Pin O_Pin R_Pin B_Pin
+                           Audio_RST_Pin */
+  GPIO_InitStruct.Pin = G_Pin|O_Pin|R_Pin|B_Pin
+                          |Audio_RST_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : I2S3_MCK_Pin I2S3_SCK_Pin I2S3_SD_Pin */
+  GPIO_InitStruct.Pin = I2S3_MCK_Pin|I2S3_SCK_Pin|I2S3_SD_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Alternate = GPIO_AF6_SPI3;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : VBUS_FS_Pin */
+  GPIO_InitStruct.Pin = VBUS_FS_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(VBUS_FS_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : OTG_FS_ID_Pin OTG_FS_DM_Pin OTG_FS_DP_Pin */
+  GPIO_InitStruct.Pin = OTG_FS_ID_Pin|OTG_FS_DM_Pin|OTG_FS_DP_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+  GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : OTG_FS_OverCurrent_Pin */
+  GPIO_InitStruct.Pin = OTG_FS_OverCurrent_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(OTG_FS_OverCurrent_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : Audio_SCL_Pin Audio_SDA_Pin */
+  GPIO_InitStruct.Pin = Audio_SCL_Pin|Audio_SDA_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_OD;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Alternate = GPIO_AF4_I2C1;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+/* USER CODE BEGIN MX_GPIO_Init_2 */
+/* USER CODE END MX_GPIO_Init_2 */
+}
+
+/* USER CODE BEGIN 4 */
+
+/* USER CODE END 4 */
+
+/**
+  * @brief  This function is executed in case of error occurrence.
+  * @retval None
+  */
+void Error_Handler(void)
+{
+  /* USER CODE BEGIN Error_Handler_Debug */
+  /* User can add his own implementation to report the HAL error return state */
+  __disable_irq();
+  while (1)
+  {
+  }
+  /* USER CODE END Error_Handler_Debug */
+}
+
+#ifdef  USE_FULL_ASSERT
+/**
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
+void assert_failed(uint8_t *file, uint32_t line)
+{
+  /* USER CODE BEGIN 6 */
+  /* User can add his own implementation to report the file name and line number,
+     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+  /* USER CODE END 6 */
+}
+#endif /* USE_FULL_ASSERT */

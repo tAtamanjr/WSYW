@@ -21,7 +21,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "../../../lib/st7735/st7735.h"
+#include "../../../lib/st7735/st7735.h" 	// Sterowanie LCD
+#include "../../../lib/gsl/rng/gsl_rng.h" 	//Liczby pseudolosowe
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/

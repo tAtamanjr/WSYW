@@ -25,8 +25,8 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h \
- ../Core/Src/../../../lib/st7735/st7735.h \
- ../Core/Src/../../../lib/st7735/fonts.h
+ C:/Users/Szymon/Documents/Politechnika/V\ Semestr/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks/Lib/ST7789/st7789.h \
+ C:/Users/Szymon/Documents/Politechnika/V\ Semestr/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks/Lib/ST7789/fonts.h
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
 ../Core/Inc/stm32f4xx_hal_conf.h:
@@ -54,5 +54,5 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h:
-../Core/Src/../../../lib/st7735/st7735.h:
-../Core/Src/../../../lib/st7735/fonts.h:
+C:/Users/Szymon/Documents/Politechnika/V\ Semestr/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks/Lib/ST7789/st7789.h:
+C:/Users/Szymon/Documents/Politechnika/V\ Semestr/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks/Lib/ST7789/fonts.h:

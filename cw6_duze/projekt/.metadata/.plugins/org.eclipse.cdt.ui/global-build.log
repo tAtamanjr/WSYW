@@ -1,9 +1,78 @@
-00:33:47 **** Incremental Build of configuration Debug for project space_rocks ****
+20:39:36 **** Incremental Build of configuration Debug for project space_rocks_test ****
 make -j4 all 
-arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F411xE -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
-../Core/Src/main.c:25:10: fatal error: ../../../lib/gsl/gsl_rng.h: No such file or directory
-   25 | #include "../../../lib/gsl/gsl_rng.h"
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Src/main.c:29:
+../Core/Inc/ship.h:117:7: error: unknown type name 'tImage'
+  117 | const tImage ship = { image_data_ship, 72, 41,
+      |       ^~~~~~
+../Core/Inc/ship.h:117:23: warning: initialization of 'int' from 'const uint16_t *' {aka 'const short unsigned int *'} makes integer from pointer without a cast [-Wint-conversion]
+  117 | const tImage ship = { image_data_ship, 72, 41,
+      |                       ^~~~~~~~~~~~~~~
+../Core/Inc/ship.h:117:23: note: (near initialization for 'ship')
+../Core/Inc/ship.h:117:40: warning: excess elements in scalar initializer
+  117 | const tImage ship = { image_data_ship, 72, 41,
+      |                                        ^~
+../Core/Inc/ship.h:117:40: note: (near initialization for 'ship')
+../Core/Inc/ship.h:117:44: warning: excess elements in scalar initializer
+  117 | const tImage ship = { image_data_ship, 72, 41,
+      |                                            ^~
+../Core/Inc/ship.h:117:44: note: (near initialization for 'ship')
+../Core/Inc/ship.h:118:5: warning: excess elements in scalar initializer
+  118 |     16 };
+      |     ^~
+../Core/Inc/ship.h:118:5: note: (near initialization for 'ship')
 make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
 "make -j4 all" terminated with exit code 2. Build might be incomplete.
+20:39:40 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Src/main.c:29:
+../Core/Inc/ship.h:117:7: error: unknown type name 'tImage'
+  117 | const tImage ship = { image_data_ship, 72, 41,
+      |       ^~~~~~
+../Core/Inc/ship.h:117:23: warning: initialization of 'int' from 'const uint16_t *' {aka 'const short unsigned int *'} makes integer from pointer without a cast [-Wint-conversion]
+  117 | const tImage ship = { image_data_ship, 72, 41,
+      |                       ^~~~~~~~~~~~~~~
+../Core/Inc/ship.h:117:23: note: (near initialization for 'ship')
+../Core/Inc/ship.h:117:40: warning: excess elements in scalar initializer
+  117 | const tImage ship = { image_data_ship, 72, 41,
+      |                                        ^~
+../Core/Inc/ship.h:117:40: note: (near initialization for 'ship')
+../Core/Inc/ship.h:117:44: warning: excess elements in scalar initializer
+  117 | const tImage ship = { image_data_ship, 72, 41,
+      |                                            ^~
+../Core/Inc/ship.h:117:44: note: (near initialization for 'ship')
+../Core/Inc/ship.h:118:5: warning: excess elements in scalar initializer
+  118 |     16 };
+      |     ^~
+../Core/Inc/ship.h:118:5: note: (near initialization for 'ship')
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j4 all" terminated with exit code 2. Build might be incomplete.
+20:39:59 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"C:\Users\Szymon\Documents\Politechnika\V Semestr\WSYW\wsyw24z-oleksandr_bolbat-szymon_bartosik\cw6_duze\projekt\space_rocks_test\STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  14580	     12	   1796	  16388	   4004	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+20:40:53 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j4 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"C:\Users\Szymon\Documents\Politechnika\V Semestr\WSYW\wsyw24z-oleksandr_bolbat-szymon_bartosik\cw6_duze\projekt\space_rocks_test\STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  14580	     12	   1796	  16388	   4004	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 

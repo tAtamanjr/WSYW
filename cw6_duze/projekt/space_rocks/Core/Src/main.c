@@ -21,8 +21,10 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "../../../lib/st7735/st7735.h" 	// Sterowanie LCD
-#include "../../../lib/gsl/rng/gsl_rng.h" 	//Liczby pseudolosowe
+#include <stdio.h>
+#include <math.h>
+#include <ST7789/st7789.h>
+//#include <gsl/gsl_rng.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -32,7 +34,9 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define SEED 12891
+#define WIDTH 100
+#define HIGHT 100
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -68,6 +72,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
+	//gsl_rng* gen;
 
   /* USER CODE END 1 */
 

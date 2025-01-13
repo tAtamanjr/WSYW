@@ -31,6 +31,10 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
+typedef struct {
+	float x;
+	float y;
+} velocityVector;
 
 /* USER CODE END PTD */
 
@@ -51,10 +55,12 @@ DMA_HandleTypeDef hdma_adc1;
 
 SPI_HandleTypeDef hspi2;
 DMA_HandleTypeDef hdma_spi2_tx;
-DMA_HandleTypeDef hdma_spi2_rx;
+
+TIM_HandleTypeDef htim3;
 
 /* USER CODE BEGIN PV */
-
+volatile uint16_t joystick[2];
+char title[] = {'S','p','a','c','e',' ','R','o','c','k','s'};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -63,18 +69,15 @@ static void MX_GPIO_Init(void);
 static void MX_DMA_Init(void);
 static void MX_SPI2_Init(void);
 static void MX_ADC1_Init(void);
+static void MX_TIM3_Init(void);
 /* USER CODE BEGIN PFP */
-
+velocityVector getVelocityVector(uint16_t*);
+int getRNG();
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-typedef struct {
-	float x;
-	float y;
-} velocityVector;
 
-volatile uint16_t joystick[2];
 /* USER CODE END 0 */
 
 /**
@@ -109,21 +112,46 @@ int main(void)
   MX_DMA_Init();
   MX_SPI2_Init();
   MX_ADC1_Init();
+  MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
-  // Pobieranie danych z joysticka
-  HAL_ADC_Start_DMA(&hadc1, (uint32_t*)joystick, 2);
+
   // Inicjacja sterownika ekranu
   ST7789_Init();
-  ST7789_DrawImage(0, 0, 72, 41, image_data_ship);
+  // Start licznika odświeżającego
+  HAL_TIM_Base_Start(&htim3);
+  // Pobieranie danych z joysticka
+  HAL_ADC_Start_DMA(&hadc1, (uint32_t *)joystick, 2);
+
+  ST7789_Fill_Color(0xFFFF);
+  ST7789_WriteString(30, 140, title, Font_16x26, BLUE, 0xFFFF);
+  uint16_t randomLine[ST7789_WIDTH];
+  int j = 0;
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  for (int i = 0; i < ST7789_WIDTH; i++) {
+		  if (getRNG()) randomLine[i] = 0x0000;
+		  else randomLine[i] = 0xFFFF;
+	  }
+
+	  ST7789_DrawImage(0, j, ST7789_WIDTH, 1, randomLine);
+	  j++;
+	  if (j > ST7789_HEIGHT - 1) j = 0;
+	  //ST7789_DrawFilledRectangle(50, 30, 30, 30, 0x0000);
+	  //ST7789_DrawFilledRectangle(0, 60, 30, 30, 0x0000);
+	  //ST7789_DrawFilledRectangle(0, 60, 30, 30, 0xFFFF);
+	  //ST7789_DrawFilledRectangle(50, 30, 30, 30, 0xFFFF);
+	  //ST7789_DrawFilledRectangle(100, 100, 30, 30, 0x0000);
+	  //ST7789_DrawFilledRectangle(100, 100, 30, 30, 0xFFFF);
+	  //ST7789_DrawFilledRectangle(200, 200, 30, 30, 0x0000);
+	  //ST7789_DrawFilledRectangle(200, 200, 30, 30, 0xFFFF);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+
   }
   /* USER CODE END 3 */
 }
@@ -195,9 +223,9 @@ static void MX_ADC1_Init(void)
   */
   hadc1.Instance = ADC1;
   hadc1.Init.ScanConvMode = ADC_SCAN_ENABLE;
-  hadc1.Init.ContinuousConvMode = ENABLE;
+  hadc1.Init.ContinuousConvMode = DISABLE;
   hadc1.Init.DiscontinuousConvMode = DISABLE;
-  hadc1.Init.ExternalTrigConv = ADC_SOFTWARE_START;
+  hadc1.Init.ExternalTrigConv = ADC_EXTERNALTRIGCONV_T3_TRGO;
   hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
   hadc1.Init.NbrOfConversion = 2;
   if (HAL_ADC_Init(&hadc1) != HAL_OK)
@@ -209,7 +237,7 @@ static void MX_ADC1_Init(void)
   */
   sConfig.Channel = ADC_CHANNEL_0;
   sConfig.Rank = ADC_REGULAR_RANK_1;
-  sConfig.SamplingTime = ADC_SAMPLETIME_1CYCLE_5;
+  sConfig.SamplingTime = ADC_SAMPLETIME_55CYCLES_5;
   if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
   {
     Error_Handler();
@@ -217,6 +245,7 @@ static void MX_ADC1_Init(void)
 
   /** Configure Regular Channel
   */
+  sConfig.Channel = ADC_CHANNEL_1;
   sConfig.Rank = ADC_REGULAR_RANK_2;
   if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
   {
@@ -246,7 +275,7 @@ static void MX_SPI2_Init(void)
   /* SPI2 parameter configuration*/
   hspi2.Instance = SPI2;
   hspi2.Init.Mode = SPI_MODE_MASTER;
-  hspi2.Init.Direction = SPI_DIRECTION_1LINE;
+  hspi2.Init.Direction = SPI_DIRECTION_2LINES;
   hspi2.Init.DataSize = SPI_DATASIZE_8BIT;
   hspi2.Init.CLKPolarity = SPI_POLARITY_HIGH;
   hspi2.Init.CLKPhase = SPI_PHASE_1EDGE;
@@ -267,6 +296,51 @@ static void MX_SPI2_Init(void)
 }
 
 /**
+  * @brief TIM3 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM3_Init(void)
+{
+
+  /* USER CODE BEGIN TIM3_Init 0 */
+
+  /* USER CODE END TIM3_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM3_Init 1 */
+
+  /* USER CODE END TIM3_Init 1 */
+  htim3.Instance = TIM3;
+  htim3.Init.Prescaler = 32;
+  htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim3.Init.Period = 65535;
+  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&htim3, &sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_UPDATE;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim3, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM3_Init 2 */
+
+  /* USER CODE END TIM3_Init 2 */
+
+}
+
+/**
   * Enable DMA controller clock
   */
 static void MX_DMA_Init(void)
@@ -279,9 +353,6 @@ static void MX_DMA_Init(void)
   /* DMA1_Channel1_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel1_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel1_IRQn);
-  /* DMA1_Channel4_IRQn interrupt configuration */
-  HAL_NVIC_SetPriority(DMA1_Channel4_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(DMA1_Channel4_IRQn);
   /* DMA1_Channel5_IRQn interrupt configuration */
   HAL_NVIC_SetPriority(DMA1_Channel5_IRQn, 0, 0);
   HAL_NVIC_EnableIRQ(DMA1_Channel5_IRQn);
@@ -362,6 +433,27 @@ velocityVector getVelocityVector(uint16_t* joystick) {
 	v.y = (float)(*joystick + 1)/pow(2,12) * 2 - 1;
 	return v;
 }
+
+void drawBackground(uint16_t* matrix) {
+	for(int i = 0; i < ST7789_HEIGHT; i++) {
+		ST7789_DrawImage(0, i, ST7789_WIDTH, 1, matrix);
+	}
+}
+
+int getRNG() {
+	static long x = 123;
+	static long y = 2783;
+	static long z = 999;
+
+	x = (171 * x) % 30269;
+	y = (172 * x) % 30307;
+	z = (170 * x) % 30323;
+
+	return round(fmod((float)x/30269 + (float)y/30307 + (float)z/30323,1));
+}
+
+
+
 /* USER CODE END 4 */
 
 /**

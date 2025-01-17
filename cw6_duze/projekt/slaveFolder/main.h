@@ -1,6 +1,6 @@
-#include <stdbool.h>
+#include <string.h>
 #include <stdio.h>
-#include <unistd.h>
+
 
 
 #include "SpaceShip.h"

@@ -1,0 +1,3 @@
+../Core/Src/SpaceShip.c:6:11:newSpaceShip	32	static
+../Core/Src/SpaceShip.c:15:13:appear	24	static
+../Core/Src/SpaceShip.c:19:13:move	48	static

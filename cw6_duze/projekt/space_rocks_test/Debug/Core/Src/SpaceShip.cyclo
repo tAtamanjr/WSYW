@@ -1,0 +1,3 @@
+../Core/Src/SpaceShip.c:6:11:newSpaceShip	1
+../Core/Src/SpaceShip.c:15:13:appear	1
+../Core/Src/SpaceShip.c:19:13:move	15

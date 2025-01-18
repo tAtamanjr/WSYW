@@ -26,7 +26,8 @@ Core/Lib/ST7789/st7789.o: ../Core/Lib/ST7789/st7789.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h \
- ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h
+ ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h \
+ ../Core/Lib/ST7789/st7789.h ../Core/Inc/SpaceShip.h
 ../Core/Lib/ST7789/st7789.h:
 ../Core/Lib/ST7789/fonts.h:
 ../Core/Inc/main.h:
@@ -57,3 +58,5 @@ Core/Lib/ST7789/st7789.o: ../Core/Lib/ST7789/st7789.c \
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h:
+../Core/Lib/ST7789/st7789.h:
+../Core/Inc/SpaceShip.h:

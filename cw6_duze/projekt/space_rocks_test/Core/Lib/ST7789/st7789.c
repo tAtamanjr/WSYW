@@ -17,6 +17,8 @@ uint16_t disp_buf[ST7789_WIDTH * HOR_LEN];
  * @param cmd -> command to write
  * @return none
  */
+
+
 static void ST7789_WriteCommand(uint8_t cmd)
 {
 	ST7789_Select();
@@ -198,6 +200,7 @@ void ST7789_Init(void)
  */
 void ST7789_Fill_Color(uint16_t color)
 {
+	color = ~(color);
 	uint16_t i;
 	ST7789_SetAddressWindow(0, 0, ST7789_WIDTH - 1, ST7789_HEIGHT - 1);
 	ST7789_Select();
@@ -227,6 +230,8 @@ void ST7789_Fill_Color(uint16_t color)
  */
 void ST7789_DrawPixel(uint16_t x, uint16_t y, uint16_t color)
 {
+	color = (color << 8 | color >> 8);
+	//color = ~(color);
 	if ((x < 0) || (x >= ST7789_WIDTH) ||
 		 (y < 0) || (y >= ST7789_HEIGHT))	return;
 	
@@ -246,6 +251,7 @@ void ST7789_DrawPixel(uint16_t x, uint16_t y, uint16_t color)
  */
 void ST7789_Fill(uint16_t xSta, uint16_t ySta, uint16_t xEnd, uint16_t yEnd, uint16_t color)
 {
+	color = ~(color);
 	if ((xEnd < 0) || (xEnd >= ST7789_WIDTH) ||
 		 (yEnd < 0) || (yEnd >= ST7789_HEIGHT))	return;
 	ST7789_Select();
@@ -267,6 +273,7 @@ void ST7789_Fill(uint16_t xSta, uint16_t ySta, uint16_t xEnd, uint16_t yEnd, uin
  */
 void ST7789_DrawPixel_4px(uint16_t x, uint16_t y, uint16_t color)
 {
+	color = ~(color);
 	if ((x <= 0) || (x > ST7789_WIDTH) ||
 		 (y <= 0) || (y > ST7789_HEIGHT))	return;
 	ST7789_Select();
@@ -283,6 +290,7 @@ void ST7789_DrawPixel_4px(uint16_t x, uint16_t y, uint16_t color)
  */
 void ST7789_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1,
         uint16_t color) {
+	color = ~(color);
 	uint16_t swap;
     uint16_t steep = ABS(y1 - y0) > ABS(x1 - x0);
     if (steep) {
@@ -344,6 +352,7 @@ void ST7789_DrawLine(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1,
  */
 void ST7789_DrawRectangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uint16_t color)
 {
+	color = ~(color);
 	ST7789_Select();
 	ST7789_DrawLine(x1, y1, x2, y1, color);
 	ST7789_DrawLine(x1, y1, x1, y2, color);
@@ -361,6 +370,7 @@ void ST7789_DrawRectangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, ui
  */
 void ST7789_DrawCircle(uint16_t x0, uint16_t y0, uint8_t r, uint16_t color)
 {
+	color = ~(color);
 	int16_t f = 1 - r;
 	int16_t ddF_x = 1;
 	int16_t ddF_y = -2 * r;
@@ -411,7 +421,6 @@ void ST7789_DrawImage(uint16_t x, uint16_t y, uint16_t w, uint16_t h, const uint
 		return;
 	if ((y + h - 1) >= ST7789_HEIGHT)
 		return;
-
 	ST7789_Select();
 	ST7789_SetAddressWindow(x, y, x + w - 1, y + h - 1);
 	ST7789_WriteData((uint8_t *)data, sizeof(uint16_t) * w * h);
@@ -441,6 +450,7 @@ void ST7789_InvertColors(uint8_t invert)
  */
 void ST7789_WriteChar(uint16_t x, uint16_t y, char ch, FontDef font, uint16_t color, uint16_t bgcolor)
 {
+	color = ~(color);
 	uint32_t i, b, j;
 	ST7789_Select();
 	ST7789_SetAddressWindow(x, y, x + font.width - 1, y + font.height - 1);
@@ -503,6 +513,7 @@ void ST7789_WriteString(uint16_t x, uint16_t y, const char *str, FontDef font, u
  */
 void ST7789_DrawFilledRectangle(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t color)
 {
+	color = ~(color);
 	ST7789_Select();
 	uint8_t i;
 
@@ -537,6 +548,7 @@ void ST7789_DrawFilledRectangle(uint16_t x, uint16_t y, uint16_t w, uint16_t h, 
  */
 void ST7789_DrawTriangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uint16_t x3, uint16_t y3, uint16_t color)
 {
+	color = ~(color);
 	ST7789_Select();
 	/* Draw lines */
 	ST7789_DrawLine(x1, y1, x2, y2, color);
@@ -553,6 +565,7 @@ void ST7789_DrawTriangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uin
  */
 void ST7789_DrawFilledTriangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2, uint16_t x3, uint16_t y3, uint16_t color)
 {
+	color = ~(color);
 	ST7789_Select();
 	int16_t deltax = 0, deltay = 0, x = 0, y = 0, xinc1 = 0, xinc2 = 0,
 			yinc1 = 0, yinc2 = 0, den = 0, num = 0, numadd = 0, numpixels = 0,
@@ -622,6 +635,7 @@ void ST7789_DrawFilledTriangle(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y
  */
 void ST7789_DrawFilledCircle(int16_t x0, int16_t y0, int16_t r, uint16_t color)
 {
+	color = ~(color);
 	ST7789_Select();
 	int16_t f = 1 - r;
 	int16_t ddF_x = 1;

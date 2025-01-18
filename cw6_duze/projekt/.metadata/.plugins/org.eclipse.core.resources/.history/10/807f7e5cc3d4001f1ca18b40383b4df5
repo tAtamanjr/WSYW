@@ -1,0 +1,17 @@
+#include <stdio.h>
+
+
+#define SPACE_SHIP_X_SIZE 10
+#define SPACE_SHIP_Y_SIZE 10
+
+typedef struct SpaceShip {
+  signed char posX;
+  signed char posY;
+  signed char body[SPACE_SHIP_Y_SIZE][SPACE_SHIP_X_SIZE];
+
+  void (*appear) (struct SpaceShip *self);
+  void (*move) (struct SpaceShip *self, signed char x, signed char y);
+} SpaceShip;
+
+
+SpaceShip newSpaceShip();

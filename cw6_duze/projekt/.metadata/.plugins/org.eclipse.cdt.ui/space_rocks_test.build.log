@@ -1,27 +1,10 @@
-00:35:19 **** Incremental Build of configuration Debug for project space_rocks_test ****
-make -j4 all 
-arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
-arm-none-eabi-gcc "../Core/Lib/ST7789/st7789.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Lib/ST7789/st7789.d" -MT"Core/Lib/ST7789/st7789.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Lib/ST7789/st7789.o"
-../Core/Lib/ST7789/st7789.c: In function 'ST7789_Fill_Color':
-../Core/Lib/ST7789/st7789.c:209:42: warning: passing argument 1 of 'ST7789_WriteData' from incompatible pointer type [-Wincompatible-pointer-types]
-  209 |                         ST7789_WriteData(disp_buf, sizeof(disp_buf));
-      |                                          ^~~~~~~~
-      |                                          |
-      |                                          uint16_t * {aka short unsigned int *}
-../Core/Lib/ST7789/st7789.c:34:39: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint16_t *' {aka 'short unsigned int *'}
-   34 | static void ST7789_WriteData(uint8_t *buff, size_t buff_size)
-      |                              ~~~~~~~~~^~~~
-arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"C:\Users\Szymon\Documents\Politechnika\V Semestr\WSYW\wsyw24z-oleksandr_bolbat-szymon_bartosik\cw6_duze\projekt\space_rocks_test\STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: space_rocks_test.elf
- 
+01:50:14 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
 arm-none-eabi-size  space_rocks_test.elf 
-arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
    text	   data	    bss	    dec	    hex	filename
-  24496	    128	   4632	  29256	   7248	space_rocks_test.elf
+  30044	     40	   4496	  34580	   8714	space_rocks_test.elf
 Finished building: default.size.stdout
  
-Finished building: space_rocks_test.list
- 
 
-00:35:22 Build Finished. 0 errors, 1 warnings. (took 2s.495ms)
+01:50:14 Build Finished. 0 errors, 0 warnings. (took 238ms)
 

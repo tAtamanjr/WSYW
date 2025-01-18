@@ -61,8 +61,8 @@ all: main-build
 main-build: space_rocks_test.elf secondary-outputs
 
 # Tool invocations
-space_rocks_test.elf space_rocks_test.map: $(OBJS) $(USER_OBJS) C:\Users\Szymon\Documents\Politechnika\V\ Semestr\WSYW\wsyw24z-oleksandr_bolbat-szymon_bartosik\cw6_duze\projekt\space_rocks_test\STM32F103RBTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\Szymon\Documents\Politechnika\V Semestr\WSYW\wsyw24z-oleksandr_bolbat-szymon_bartosik\cw6_duze\projekt\space_rocks_test\STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+space_rocks_test.elf space_rocks_test.map: $(OBJS) $(USER_OBJS) /home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

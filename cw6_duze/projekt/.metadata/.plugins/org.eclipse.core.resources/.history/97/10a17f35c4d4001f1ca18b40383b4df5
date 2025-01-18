@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+
+#ifndef SHIP_WIDTH
+#define SHIP_WIDTH 48
+#endif
+
+#ifndef SHIP_HEIGHT
+#define SHIP_HEIGHT 26
+#endif
+
+#ifndef START_POSITION_X
+#define START_POSITION_X 80
+#endif
+
+#ifndef START_POSITION_Y
+#define START_POSITION_Y 180
+#endif
+
+
+typedef struct SpaceShip {
+  signed char posX;
+  signed char posY;
+  signed char body[SHIP_HEIGHT][SHIP_WIDTH];
+
+  void (*appear) (struct SpaceShip *self);
+  void (*move) (struct SpaceShip *self, signed char x, signed char y);
+} SpaceShip;
+
+
+SpaceShip newSpaceShip();

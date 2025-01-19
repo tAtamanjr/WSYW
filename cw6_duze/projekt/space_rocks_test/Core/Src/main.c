@@ -582,8 +582,7 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 
-uint32_t getRNG(uint32_t lowerLimit, uint32_t upperLimit, int seed) {
-	if (seed >= 0) srand(seed);
+uint32_t getRNG(uint32_t lowerLimit, uint32_t upperLimit) {
 	return lowerLimit + rand() % (upperLimit - lowerLimit + 1);
 }
 

@@ -57,7 +57,7 @@ typedef struct {
 	int y;
 } coordinates;
 
-uint32_t getRNG(uint32_t, uint32_t, int);
+uint32_t getRNG(uint32_t, uint32_t);
 void drawMenu(bool);
 coordinates positionShift(volatile uint16_t*);
 static char* getSeedString(uint16_t);

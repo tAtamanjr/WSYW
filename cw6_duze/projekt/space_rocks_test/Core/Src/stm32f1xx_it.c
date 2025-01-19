@@ -211,8 +211,9 @@ void EXTI0_IRQHandler(void)
   /* USER CODE BEGIN EXTI0_IRQn 0 */
 	switch (state) {
 		case 0:
-			state = 1;
+			srand(seed);
 			drawMenu(1);
+			state = 1;
 			break;
 		case 1:
 			break;

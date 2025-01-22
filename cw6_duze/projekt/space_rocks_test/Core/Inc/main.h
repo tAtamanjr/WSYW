@@ -50,7 +50,7 @@ extern struct SpaceShip ship;
 extern volatile uint16_t joystick[2];
 extern uint16_t seed;
 extern volatile int state;
-extern bool nextFrameFlag;
+extern uint8_t nextFrameFlag;
 
 typedef struct {
 	int x;
@@ -58,7 +58,7 @@ typedef struct {
 } coordinates;
 
 uint32_t getRNG(uint32_t, uint32_t);
-void drawMenu(bool);
+void drawMenu(uint8_t);
 coordinates positionShift(volatile uint16_t*);
 static char* getSeedString(uint16_t);
 /* USER CODE END ET */

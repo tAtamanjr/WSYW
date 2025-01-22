@@ -5,3 +5,206 @@ arm-none-eabi-size  space_rocks_test.elf
   34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
 Finished building: default.size.stdout
  
+12:39:07 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-size  space_rocks_test.elf 
+   text	   data	    bss	    dec	    hex	filename
+  34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+12:40:16 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+12:45:51 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+12:46:09 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+12:47:45 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/SpaceShip.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/SpaceShip.d" -MT"Core/Src/SpaceShip.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/SpaceShip.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f1xx_hal_msp.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f1xx_hal_msp.d" -MT"Core/Src/stm32f1xx_hal_msp.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/stm32f1xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f1xx_it.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f1xx_it.d" -MT"Core/Src/stm32f1xx_it.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/stm32f1xx_it.o"
+arm-none-eabi-gcc "../Core/Lib/ST7789/st7789.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Lib/ST7789/st7789.d" -MT"Core/Lib/ST7789/st7789.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Lib/ST7789/st7789.o"
+../Core/Src/main.c:59:6: error: conflicting types for 'nextFrameFlag'; have '_Bool'
+   59 | bool nextFrameFlag = 0;
+      |      ^~~~~~~~~~~~~
+In file included from ../Core/Src/main.c:20:
+../Core/Inc/main.h:53:16: note: previous declaration of 'nextFrameFlag' with type 'uint8_t' {aka 'unsigned char'}
+   53 | extern uint8_t nextFrameFlag;
+      |                ^~~~~~~~~~~~~
+In file included from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Inc/SpaceShip.h:6,
+                 from ../Core/Src/SpaceShip.c:1:
+../Core/Inc/main.h:63:14: warning: 'getSeedString' declared 'static' but never defined [-Wunused-function]
+   63 | static char* getSeedString(uint16_t);
+      |              ^~~~~~~~~~~~~
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+In file included from ../Core/Src/stm32f1xx_it.c:21:
+../Core/Inc/main.h:63:14: warning: 'getSeedString' declared 'static' but never defined [-Wunused-function]
+   63 | static char* getSeedString(uint16_t);
+      |              ^~~~~~~~~~~~~
+In file included from ../Core/Src/stm32f1xx_hal_msp.c:23:
+../Core/Inc/main.h:63:14: warning: 'getSeedString' declared 'static' but never defined [-Wunused-function]
+   63 | static char* getSeedString(uint16_t);
+      |              ^~~~~~~~~~~~~
+../Core/Lib/ST7789/st7789.c: In function 'ST7789_Fill_Color':
+../Core/Lib/ST7789/st7789.c:212:42: warning: passing argument 1 of 'ST7789_WriteData' from incompatible pointer type [-Wincompatible-pointer-types]
+  212 |                         ST7789_WriteData(disp_buf, sizeof(disp_buf));
+      |                                          ^~~~~~~~
+      |                                          |
+      |                                          uint16_t * {aka short unsigned int *}
+../Core/Lib/ST7789/st7789.c:36:39: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint16_t *' {aka 'short unsigned int *'}
+   36 | static void ST7789_WriteData(uint8_t *buff, size_t buff_size)
+      |                              ~~~~~~~~~^~~~
+In file included from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Lib/ST7789/st7789.c:1:
+../Core/Inc/main.h: At top level:
+../Core/Inc/main.h:63:14: warning: 'getSeedString' declared 'static' but never defined [-Wunused-function]
+   63 | static char* getSeedString(uint16_t);
+      |              ^~~~~~~~~~~~~
+"make -j8 all" terminated with exit code 2. Build might be incomplete.
+12:48:08 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c:59:6: error: conflicting types for 'nextFrameFlag'; have '_Bool'
+   59 | bool nextFrameFlag = 0;
+      |      ^~~~~~~~~~~~~
+In file included from ../Core/Src/main.c:20:
+../Core/Inc/main.h:53:16: note: previous declaration of 'nextFrameFlag' with type 'uint8_t' {aka 'unsigned char'}
+   53 | extern uint8_t nextFrameFlag;
+      |                ^~~~~~~~~~~~~
+make: *** [Core/Src/subdir.mk:37: Core/Src/main.o] Error 1
+"make -j8 all" terminated with exit code 2. Build might be incomplete.
+12:48:31 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+12:48:47 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-size  space_rocks_test.elf 
+   text	   data	    bss	    dec	    hex	filename
+  34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+12:49:35 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-size  space_rocks_test.elf 
+   text	   data	    bss	    dec	    hex	filename
+  34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+12:52:54 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-size  space_rocks_test.elf 
+   text	   data	    bss	    dec	    hex	filename
+  34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+12:54:34 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/SpaceShip.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/SpaceShip.d" -MT"Core/Src/SpaceShip.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/SpaceShip.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f1xx_hal_msp.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f1xx_hal_msp.d" -MT"Core/Src/stm32f1xx_hal_msp.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/stm32f1xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f1xx_it.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f1xx_it.d" -MT"Core/Src/stm32f1xx_it.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/stm32f1xx_it.o"
+arm-none-eabi-gcc "../Core/Lib/ST7789/st7789.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Lib/ST7789/st7789.d" -MT"Core/Lib/ST7789/st7789.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Lib/ST7789/st7789.o"
+In file included from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Inc/SpaceShip.h:6,
+                 from ../Core/Src/SpaceShip.c:1:
+../Core/Inc/main.h:63:14: warning: 'getSeedString' declared 'static' but never defined [-Wunused-function]
+   63 | static char* getSeedString(uint16_t);
+      |              ^~~~~~~~~~~~~
+In file included from ../Core/Src/stm32f1xx_hal_msp.c:23:
+../Core/Inc/main.h:63:14: warning: 'getSeedString' declared 'static' but never defined [-Wunused-function]
+   63 | static char* getSeedString(uint16_t);
+      |              ^~~~~~~~~~~~~
+In file included from ../Core/Src/stm32f1xx_it.c:21:
+../Core/Inc/main.h:63:14: warning: 'getSeedString' declared 'static' but never defined [-Wunused-function]
+   63 | static char* getSeedString(uint16_t);
+      |              ^~~~~~~~~~~~~
+../Core/Lib/ST7789/st7789.c: In function 'ST7789_Fill_Color':
+../Core/Lib/ST7789/st7789.c:212:42: warning: passing argument 1 of 'ST7789_WriteData' from incompatible pointer type [-Wincompatible-pointer-types]
+  212 |                         ST7789_WriteData(disp_buf, sizeof(disp_buf));
+      |                                          ^~~~~~~~
+      |                                          |
+      |                                          uint16_t * {aka short unsigned int *}
+../Core/Lib/ST7789/st7789.c:36:39: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint16_t *' {aka 'short unsigned int *'}
+   36 | static void ST7789_WriteData(uint8_t *buff, size_t buff_size)
+      |                              ~~~~~~~~~^~~~
+In file included from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Lib/ST7789/st7789.c:1:
+../Core/Inc/main.h: At top level:
+../Core/Inc/main.h:63:14: warning: 'getSeedString' declared 'static' but never defined [-Wunused-function]
+   63 | static char* getSeedString(uint16_t);
+      |              ^~~~~~~~~~~~~
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  34596	    132	   4828	  39556	   9a84	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+12:59:24 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  34600	    132	   4828	  39560	   9a88	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 

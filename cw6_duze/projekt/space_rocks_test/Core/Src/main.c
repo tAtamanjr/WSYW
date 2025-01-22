@@ -56,7 +56,7 @@ volatile uint16_t joystick[2] = {4095/2, 4095/2};
 uint16_t seed = 0;
 SpaceShip ship;
 volatile int state = 0;
-bool nextFrameFlag = 0;
+uint8_t nextFrameFlag = 0;
 static coordinates shift = {.x = 0, .y = 0};
 /* USER CODE END PV */
 
@@ -119,7 +119,6 @@ int main(void)
   ST7789_Init();
 
   ship = newSpaceShip();
-  ship.appear(&ship);
   // Start licznika odświeżającego
   HAL_TIM_Base_Start_IT(&htim3);
   // Pobieranie danych z joysticka
@@ -132,10 +131,11 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if (nextFrameFlag) {
+	  if (nextFrameFlag == 1) {
 			switch(state) {
 				case 0 :
 					drawMenu(0);
+					ship.appear(&ship);
 					if (positionShift(joystick).y < -(2000/2)/MOVEMENT_SENSITIVITY) {
 						seed = (seed + 1) % 1000;
 
@@ -586,11 +586,11 @@ uint32_t getRNG(uint32_t lowerLimit, uint32_t upperLimit) {
 	return lowerLimit + rand() % (upperLimit - lowerLimit + 1);
 }
 
-void drawMenu(bool reset) {
+void drawMenu(uint8_t reset) {
 
-	static bool isDrawn = 0;
+	static uint8_t isDrawn = 0;
 
-	if (reset) isDrawn = 0;
+	if (reset) { isDrawn = 0; return; }
 
 	if (isDrawn) return;
 		char title[] = "Space Rocks";

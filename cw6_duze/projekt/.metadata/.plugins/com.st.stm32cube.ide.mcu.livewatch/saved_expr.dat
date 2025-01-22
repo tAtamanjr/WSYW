@@ -1,0 +1,4 @@
+ship->posX
+ship->posY
+joystick
+state

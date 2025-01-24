@@ -35,32 +35,44 @@ extern "C" {
 #include <stdlib.h>
 #include <math.h>
 #include <stdbool.h>
+#include <string.h>
 
 #include <ST7789/st7789.h>
 
 
 #include "SpaceShip.h"
+#include "asteroid.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
 #define MOVEMENT_SENSITIVITY 100
 
-extern struct SpaceShip ship;
 extern volatile uint16_t joystick[2];
 extern uint16_t seed;
 extern volatile int state;
-extern uint8_t nextFrameFlag;
-
+extern bool nextFrameFlag;
+extern volatile uint32_t counter;
+extern uint32_t sound_cycles_counter;
 typedef struct {
 	int x;
 	int y;
 } coordinates;
 
+typedef struct {
+	uint16_t prescaler;
+	uint16_t counterValue;
+	uint8_t time;
+} note;
+
+extern uint32_t sound_cycles;
+
 uint32_t getRNG(uint32_t, uint32_t);
-void drawMenu(uint8_t);
+void drawMenu();
 coordinates positionShift(volatile uint16_t*);
-static char* getSeedString(uint16_t);
+static char* getNumberString(uint16_t, uint8_t);
+static char* setText(const char*, uint8_t);
+void playSound(uint32_t, uint32_t);
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/

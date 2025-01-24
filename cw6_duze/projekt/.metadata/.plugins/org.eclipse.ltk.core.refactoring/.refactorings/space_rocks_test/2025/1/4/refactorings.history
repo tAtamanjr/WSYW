@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;space_rocks_test/Core/Inc/asteroid&apos; to &apos;asteroid.h&apos;" description="Rename resource &apos;asteroid&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Inc/asteroid" name="asteroid.h" stamp="1737547411903" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;space_rocks_test/Core/Src/asteroid&apos; to &apos;asteroid.c&apos;" description="Rename resource &apos;asteroid&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Core/Src/asteroid" name="asteroid.c" stamp="1737547423508" updateReferences="true"/>
+</session>

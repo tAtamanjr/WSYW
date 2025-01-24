@@ -1,0 +1,25 @@
+#ifndef __ASTEROID_H
+#define __ASTEROID_H
+
+#ifndef SHIP_WIDTH
+#define SHIP_WIDTH 20
+#endif
+
+#ifndef SHIP_HEIGHT
+#define SHIP_HEIGHT 20
+#endif
+
+typedef struct Asteroid {
+	uint16_t posX;
+	uint16_t posY;
+
+	uint16_t speed;
+
+	const uint16_t *body;
+
+	void (*move) (struct Asteroid *self);
+} Asteroid;
+
+
+Asteroid newAsteroid(uint16_t speed);
+#endif

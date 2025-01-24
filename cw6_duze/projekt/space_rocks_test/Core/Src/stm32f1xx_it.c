@@ -62,7 +62,6 @@ extern DMA_HandleTypeDef hdma_spi2_tx;
 extern TIM_HandleTypeDef htim2;
 extern TIM_HandleTypeDef htim3;
 /* USER CODE BEGIN EV */
-
 /* USER CODE END EV */
 
 /******************************************************************************/
@@ -210,12 +209,15 @@ void EXTI0_IRQHandler(void)
 {
   /* USER CODE BEGIN EXTI0_IRQn 0 */
 	switch (state) {
-		case 0:
+		case 1 :
 			srand(seed);
-			drawMenu(1);
-			state = 1;
+			playSound(800,200);
+			while (sound_cycles_counter < sound_cycles);
+			HAL_Delay(50);
+			playSound(800,200);
+			state = 2;
 			break;
-		case 1:
+		case 3 :
 			break;
 		default:
 			break;
@@ -279,6 +281,10 @@ void TIM2_IRQHandler(void)
   /* USER CODE END TIM2_IRQn 0 */
   HAL_TIM_IRQHandler(&htim2);
   /* USER CODE BEGIN TIM2_IRQn 1 */
+  sound_cycles_counter++;
+  if (sound_cycles_counter >= sound_cycles) {
+	  HAL_TIM_PWM_Stop_IT(&htim2, TIM_CHANNEL_1);
+  }
 
   /* USER CODE END TIM2_IRQn 1 */
 }

@@ -1,0 +1,10 @@
+#include "asteroid.h"
+
+static void move(struct Asteroid *self, uint16_t speed);
+
+Asteroid newAsteroid(uint_t posX, uint16_t speed) {
+	return (Asteroid) {
+		.posX = posX,
+		.posY = -
+	}
+}

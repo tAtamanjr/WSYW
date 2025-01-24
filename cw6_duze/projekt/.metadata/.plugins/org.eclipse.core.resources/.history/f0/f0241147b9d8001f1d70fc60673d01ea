@@ -1,0 +1,20 @@
+#ifndef __ASTEROID_H
+#define __ASTEROID_H
+
+#ifndef SHIP_WIDTH
+#define SHIP_WIDTH 20
+#endif
+
+#ifndef SHIP_HEIGHT
+#define SHIP_HEIGHT 20
+#endif
+
+#ifndef START_POSITION_X
+#define START_POSITION_X 100
+#endif
+
+#ifndef START_POSITION_Y
+#define START_POSITION_Y 180
+#endif
+
+#endif

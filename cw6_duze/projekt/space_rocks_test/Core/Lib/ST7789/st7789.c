@@ -502,6 +502,7 @@ void ST7789_WriteString(uint16_t x, uint16_t y, const char *str, FontDef font, u
 		str++;
 	}
 	ST7789_UnSelect();
+	free(str);
 }
 
 /** 

@@ -1,0 +1,2 @@
+../Core/Src/asteroid.c:5:10:newAsteroid	40	static
+../Core/Src/asteroid.c:15:13:move	48	static

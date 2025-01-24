@@ -2,8 +2,10 @@
 #define __SPACESHIP_H
 
 #include <stdint.h>
-
 #include <ST7789/st7789.h>
+
+
+#include "asteroid.h"
 
 
 #ifndef SHIP_WIDTH
@@ -23,16 +25,20 @@
 #endif
 
 
+typedef struct Asteroid Asteroid;
+
 typedef struct SpaceShip {
   uint16_t posX;
   uint16_t posY;
+
+  Asteroid *asteroids;
 
   void (*appear) (struct SpaceShip *self);
   void (*move) (struct SpaceShip *self, int x, int y);
 } SpaceShip;
 
 
-SpaceShip newSpaceShip();
+SpaceShip newSpaceShip(Asteroid *asteroids);
 
 static const uint16_t image_data_ship[1248] = {
 		// ██████████████████████▓▓▓▓██████████████████████

@@ -15,9 +15,9 @@
 ../Core/Lib/ST7789/st7789.c:435:6:ST7789_InvertColors	2
 ../Core/Lib/ST7789/st7789.c:451:6:ST7789_WriteChar	4
 ../Core/Lib/ST7789/st7789.c:483:6:ST7789_WriteString	5
-../Core/Lib/ST7789/st7789.c:514:6:ST7789_DrawFilledRectangle	6
-../Core/Lib/ST7789/st7789.c:549:6:ST7789_DrawTriangle	1
-../Core/Lib/ST7789/st7789.c:566:6:ST7789_DrawFilledTriangle	6
-../Core/Lib/ST7789/st7789.c:636:6:ST7789_DrawFilledCircle	3
-../Core/Lib/ST7789/st7789.c:677:6:ST7789_TearEffect	2
-../Core/Lib/ST7789/st7789.c:690:6:ST7789_Test	1
+../Core/Lib/ST7789/st7789.c:515:6:ST7789_DrawFilledRectangle	6
+../Core/Lib/ST7789/st7789.c:550:6:ST7789_DrawTriangle	1
+../Core/Lib/ST7789/st7789.c:567:6:ST7789_DrawFilledTriangle	6
+../Core/Lib/ST7789/st7789.c:637:6:ST7789_DrawFilledCircle	3
+../Core/Lib/ST7789/st7789.c:678:6:ST7789_TearEffect	2
+../Core/Lib/ST7789/st7789.c:691:6:ST7789_Test	1

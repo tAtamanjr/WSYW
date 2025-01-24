@@ -47,17 +47,23 @@ DMA_HandleTypeDef hdma_adc1;
 SPI_HandleTypeDef hspi2;
 DMA_HandleTypeDef hdma_spi2_tx;
 
-TIM_HandleTypeDef htim1;
 TIM_HandleTypeDef htim2;
 TIM_HandleTypeDef htim3;
 
 /* USER CODE BEGIN PV */
 volatile uint16_t joystick[2] = {4095/2, 4095/2};
 uint16_t seed = 0;
-SpaceShip ship;
 volatile int state = 0;
-uint8_t nextFrameFlag = 0;
+bool nextFrameFlag = 0;
 static coordinates shift = {.x = 0, .y = 0};
+volatile uint32_t counter = 0;
+uint32_t sound_cycles = 20;
+uint32_t sound_cycles_counter = 0;
+
+Asteroid asteroids[6];
+Asteroid asteroid;
+
+SpaceShip ship;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -67,7 +73,6 @@ static void MX_DMA_Init(void);
 static void MX_SPI2_Init(void);
 static void MX_ADC1_Init(void);
 static void MX_TIM3_Init(void);
-static void MX_TIM1_Init(void);
 static void MX_TIM2_Init(void);
 /* USER CODE BEGIN PFP */
 
@@ -75,7 +80,6 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
 /* USER CODE END 0 */
 
 /**
@@ -111,19 +115,15 @@ int main(void)
   MX_SPI2_Init();
   MX_ADC1_Init();
   MX_TIM3_Init();
-  MX_TIM1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
 
   // Inicjacja sterownika ekranu
   ST7789_Init();
-
-  ship = newSpaceShip();
   // Start licznika odświeżającego
   HAL_TIM_Base_Start_IT(&htim3);
   // Pobieranie danych z joysticka
   HAL_ADC_Start_DMA(&hadc1, (uint32_t *)joystick, 2);
-
 
   /* USER CODE END 2 */
 
@@ -133,26 +133,56 @@ int main(void)
   {
 	  if (nextFrameFlag == 1) {
 			switch(state) {
-				case 0 :
-					drawMenu(0);
-					ship.appear(&ship);
+				case 0 : // Menu init
+					TIM3->PSC = 63;
+					drawMenu();
+					counter = 0;
+					state = 1;
+					playSound(300,300);
+					while (sound_cycles_counter < sound_cycles);
+					playSound(400,300);
+					while (sound_cycles_counter < sound_cycles);
+					playSound(600,300);
+				case 1 : // Menu loop
 					if (positionShift(joystick).y < -(2000/2)/MOVEMENT_SENSITIVITY) {
 						seed = (seed + 1) % 1000;
 
-						ST7789_WriteString(160, 130, getSeedString(seed), Font_11x18, GREEN, 0xFFFF);
+						ST7789_WriteString(165, 170, getNumberString(seed,3), Font_11x18, GREEN, 0xFFFF);
 					}
 					else if (positionShift(joystick).y > (2000/2)/MOVEMENT_SENSITIVITY) {
 						if (seed == 0) seed = 999;
 						else seed--;
 
-						ST7789_WriteString(160, 130, getSeedString(seed), Font_11x18, GREEN, 0xFFFF);
+						ST7789_WriteString(165, 170, getNumberString(seed,3), Font_11x18, GREEN, 0xFFFF);
 					}
 					break;
-				case 1 :
+
+				case 2 : // Game init
+					TIM3->PSC = 255;
+					ST7789_Fill_Color(BLACK);
+
+					for (int i = 0; i < 6; i++) {
+						asteroid = newAsteroid((uint16_t)getRNG(0, ST7789_WIDTH));
+					  	asteroids[i] = asteroid;
+					}
+
+					ship = newSpaceShip(asteroids);
+
+					ship.appear(&ship);
+					state = 3;
+				case 3 : // Game loop
 					shift = positionShift(joystick);
 					ship.move(&ship, shift.x, shift.y);
+					if ((shift.x || shift.y) && (HAL_TIM_Base_GetState(&htim2) == HAL_TIM_STATE_READY) && state == 3) {
+						playSound(getRNG(300, 320),50);
+					}
+					for (int i = 0; i < 6; i++) {
+						asteroids[i].move(&asteroids[i]);
+					}
+					counter++;
 					break;
 				default:
+					state = 0;
 					break;
 			}
 		nextFrameFlag = 0;
@@ -307,95 +337,6 @@ static void MX_SPI2_Init(void)
 }
 
 /**
-  * @brief TIM1 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM1_Init(void)
-{
-
-  /* USER CODE BEGIN TIM1_Init 0 */
-
-  /* USER CODE END TIM1_Init 0 */
-
-  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
-  TIM_MasterConfigTypeDef sMasterConfig = {0};
-  TIM_OC_InitTypeDef sConfigOC = {0};
-  TIM_BreakDeadTimeConfigTypeDef sBreakDeadTimeConfig = {0};
-
-  /* USER CODE BEGIN TIM1_Init 1 */
-
-  /* USER CODE END TIM1_Init 1 */
-  htim1.Instance = TIM1;
-  htim1.Init.Prescaler = 0;
-  htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim1.Init.Period = 65535;
-  htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-  htim1.Init.RepetitionCounter = 0;
-  htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-  if (HAL_TIM_Base_Init(&htim1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
-  if (HAL_TIM_ConfigClockSource(&htim1, &sClockSourceConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_TIM_PWM_Init(&htim1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
-  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
-  if (HAL_TIMEx_MasterConfigSynchronization(&htim1, &sMasterConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sConfigOC.OCMode = TIM_OCMODE_PWM1;
-  sConfigOC.Pulse = 0;
-  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
-  sConfigOC.OCNPolarity = TIM_OCNPOLARITY_HIGH;
-  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
-  sConfigOC.OCIdleState = TIM_OCIDLESTATE_RESET;
-  sConfigOC.OCNIdleState = TIM_OCNIDLESTATE_RESET;
-  if (HAL_TIM_PWM_ConfigChannel(&htim1, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  if (HAL_TIM_PWM_ConfigChannel(&htim1, &sConfigOC, TIM_CHANNEL_2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sConfigOC.Pulse = 2;
-  if (HAL_TIM_PWM_ConfigChannel(&htim1, &sConfigOC, TIM_CHANNEL_3) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sConfigOC.Pulse = 0;
-  if (HAL_TIM_PWM_ConfigChannel(&htim1, &sConfigOC, TIM_CHANNEL_4) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sBreakDeadTimeConfig.OffStateRunMode = TIM_OSSR_DISABLE;
-  sBreakDeadTimeConfig.OffStateIDLEMode = TIM_OSSI_DISABLE;
-  sBreakDeadTimeConfig.LockLevel = TIM_LOCKLEVEL_OFF;
-  sBreakDeadTimeConfig.DeadTime = 0;
-  sBreakDeadTimeConfig.BreakState = TIM_BREAK_DISABLE;
-  sBreakDeadTimeConfig.BreakPolarity = TIM_BREAKPOLARITY_HIGH;
-  sBreakDeadTimeConfig.AutomaticOutput = TIM_AUTOMATICOUTPUT_DISABLE;
-  if (HAL_TIMEx_ConfigBreakDeadTime(&htim1, &sBreakDeadTimeConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN TIM1_Init 2 */
-
-  /* USER CODE END TIM1_Init 2 */
-  HAL_TIM_MspPostInit(&htim1);
-
-}
-
-/**
   * @brief TIM2 Initialization Function
   * @param None
   * @retval None
@@ -409,16 +350,17 @@ static void MX_TIM2_Init(void)
 
   TIM_ClockConfigTypeDef sClockSourceConfig = {0};
   TIM_MasterConfigTypeDef sMasterConfig = {0};
+  TIM_OC_InitTypeDef sConfigOC = {0};
 
   /* USER CODE BEGIN TIM2_Init 1 */
 
   /* USER CODE END TIM2_Init 1 */
   htim2.Instance = TIM2;
-  htim2.Init.Prescaler = 0;
+  htim2.Init.Prescaler = 15;
   htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim2.Init.Period = 65535;
+  htim2.Init.Period = 39999;
   htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
   if (HAL_TIM_Base_Init(&htim2) != HAL_OK)
   {
     Error_Handler();
@@ -428,15 +370,28 @@ static void MX_TIM2_Init(void)
   {
     Error_Handler();
   }
+  if (HAL_TIM_PWM_Init(&htim2) != HAL_OK)
+  {
+    Error_Handler();
+  }
   sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
   sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
   if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig) != HAL_OK)
   {
     Error_Handler();
   }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 19999;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  if (HAL_TIM_PWM_ConfigChannel(&htim2, &sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
   /* USER CODE BEGIN TIM2_Init 2 */
 
   /* USER CODE END TIM2_Init 2 */
+  HAL_TIM_MspPostInit(&htim2);
 
 }
 
@@ -459,9 +414,9 @@ static void MX_TIM3_Init(void)
 
   /* USER CODE END TIM3_Init 1 */
   htim3.Instance = TIM3;
-  htim3.Init.Prescaler = 96;
+  htim3.Init.Prescaler = 255;
   htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim3.Init.Period = 65535;
+  htim3.Init.Period = 49999;
   htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_Base_Init(&htim3) != HAL_OK)
@@ -570,7 +525,7 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
-  HAL_NVIC_SetPriority(EXTI0_IRQn, 0, 0);
+  HAL_NVIC_SetPriority(EXTI0_IRQn, 2, 0);
   HAL_NVIC_EnableIRQ(EXTI0_IRQn);
 
   HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
@@ -586,20 +541,13 @@ uint32_t getRNG(uint32_t lowerLimit, uint32_t upperLimit) {
 	return lowerLimit + rand() % (upperLimit - lowerLimit + 1);
 }
 
-void drawMenu(uint8_t reset) {
-
-	static uint8_t isDrawn = 0;
-
-	if (reset) { isDrawn = 0; return; }
-
-	if (isDrawn) return;
-		char title[] = "Space Rocks";
-		char text[] = "Level seed: ";
+void drawMenu() {
 		ST7789_Fill_Color(BLACK);
-		ST7789_WriteString(30, 80, title, Font_16x26, BLUE, 0xFFFF);
-		ST7789_WriteString(30, 130, text, Font_11x18, GREEN, 0xFFFF);
-		ST7789_WriteString(160, 130, getSeedString(seed), Font_11x18, GREEN, 0xFFFF);
-		isDrawn = 1;
+		ST7789_WriteString(20, 130, setText("!Space Rocks!", 13), Font_16x26, YELLOW, 0xFFFF);
+		ST7789_WriteString(40, 170, setText("Level seed:", 11), Font_11x18, GREEN, 0xFFFF);
+		ST7789_WriteString(165, 170, getNumberString(seed,3), Font_11x18, GREEN, 0xFFFF);
+		ST7789_WriteString(30, 20, setText("Score:", 6), Font_11x18, GREEN, 0xFFFF);
+		ST7789_WriteString(70, 70, getNumberString(counter,10), Font_11x18, GREEN, 0xFFFF);
 
 }
 
@@ -612,17 +560,51 @@ coordinates positionShift(volatile uint16_t* joystick) {
 	return coor;
 }
 
-char* getSeedString(uint16_t seed) {
-	static char string [] = {'0', '0', '0'};
-
-	int i = 2;
-	while (seed > 0 || i >= 0) {
-		string[i] = seed % 10 + '0';
-		seed /= 10;
+char* getNumberString(uint16_t number, uint8_t digits) {
+	char* string = malloc(digits);
+	for (int i = 0; i < digits; i++) {
+		string[i] = '0';
+	}
+	int i = digits - 1;
+	string[i + 1] = '\0';
+	while (number > 0 || i >= 0) {
+		string[i] = number % 10 + '0';
+		number /= 10;
 		--i;
 	}
 
+
 	return string;
+}
+
+char* setText(const char* content, uint8_t length) {
+	char* string = malloc(length + 1);
+	strncpy(string, content, length);
+	string[length] = '\0';
+	return string;
+}
+
+void playSound(uint32_t frequency, uint32_t time) {
+
+	uint32_t timerClock = 64000000;
+    uint32_t prescaler = timerClock / (frequency * 65535);
+    if (prescaler == 0) prescaler = 1;
+
+    uint32_t timerFrequency = timerClock / prescaler;
+    uint32_t period = timerFrequency / frequency - 1;
+
+    while (period > 65535) {
+    	prescaler++;
+    	timerFrequency = timerClock / prescaler;
+    	period = timerFrequency / frequency - 1;
+    }
+    HAL_TIM_PWM_Stop_IT(&htim2, TIM_CHANNEL_1);
+    TIM2->PSC = prescaler - 1;
+    TIM2->ARR = period;
+    TIM2->CCR1 = period >> 1;
+    sound_cycles = time * frequency / 1000;
+    sound_cycles_counter = 0;
+    HAL_TIM_PWM_Start_IT(&htim2, TIM_CHANNEL_1);
 }
 
 /* USER CODE END 4 */

@@ -1,0 +1,17 @@
+#include "asteroid.h"
+
+static void move(struct Asteroid *self);
+
+Asteroid newAsteroid(uint_t posX, uint16_t speed) {
+	return (Asteroid) {
+		.posX = posX,
+		.posY = -ASTEROID_HEIGHT,
+		.speed = speed,
+//		.body = ,
+		.move = move
+	};
+}
+
+static void move(struct Asteroid *self) {
+//	ST7789_DrawImage(self->posX, self->posY, ASTEROID_WIDTH, ASTEROID_HEIGHT, *(self->body));
+}

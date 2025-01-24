@@ -1976,3 +1976,503 @@ Finished building: default.size.stdout
  
 Finished building: space_rocks_test.list
  
+14:12:25 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/main.c:20:
+../Core/Inc/asteroid.h:454:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  42664	    144	   4880	  47688	   ba48	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+14:14:15 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/main.c:20:
+../Core/Inc/asteroid.h:454:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  42656	    144	   4880	  47680	   ba40	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+14:17:15 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/main.c:20:
+../Core/Inc/asteroid.h:454:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  42616	    144	   4880	  47640	   ba18	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+14:19:08 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/main.c:20:
+../Core/Inc/asteroid.h:454:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:454:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  454 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3};
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  42664	    144	   4880	  47688	   ba48	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+14:53:24 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/SpaceShip.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/SpaceShip.d" -MT"Core/Src/SpaceShip.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/SpaceShip.o"
+arm-none-eabi-gcc "../Core/Src/asteroid.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/asteroid.d" -MT"Core/Src/asteroid.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/asteroid.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f1xx_hal_msp.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f1xx_hal_msp.d" -MT"Core/Src/stm32f1xx_hal_msp.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/stm32f1xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f1xx_it.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f1xx_it.d" -MT"Core/Src/stm32f1xx_it.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/stm32f1xx_it.o"
+arm-none-eabi-gcc "../Core/Lib/ST7789/st7789.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Lib/ST7789/st7789.d" -MT"Core/Lib/ST7789/st7789.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Lib/ST7789/st7789.o"
+In file included from ../Core/Inc/main.h:44,
+                 from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Inc/SpaceShip.h:5,
+                 from ../Core/Src/SpaceShip.c:1:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/stm32f1xx_it.c:21:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Lib/ST7789/st7789.c:1:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/stm32f1xx_hal_msp.c:23:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/main.c:20:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+In file included from ../Core/Src/asteroid.c:1:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+../Core/Lib/ST7789/st7789.c: In function 'ST7789_Fill_Color':
+../Core/Lib/ST7789/st7789.c:212:42: warning: passing argument 1 of 'ST7789_WriteData' from incompatible pointer type [-Wincompatible-pointer-types]
+  212 |                         ST7789_WriteData(disp_buf, sizeof(disp_buf));
+      |                                          ^~~~~~~~
+      |                                          |
+      |                                          uint16_t * {aka short unsigned int *}
+../Core/Lib/ST7789/st7789.c:36:39: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint16_t *' {aka 'short unsigned int *'}
+   36 | static void ST7789_WriteData(uint8_t *buff, size_t buff_size)
+      |                              ~~~~~~~~~^~~~
+In file included from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Inc/asteroid.h:5:
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+../Core/Lib/ST7789/st7789.c: In function 'ST7789_WriteString':
+../Core/Lib/ST7789/st7789.c:505:14: warning: passing argument 1 of 'free' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  505 |         free(str);
+      |              ^~~
+In file included from ../Core/Inc/main.h:35:
+/opt/st/stm32cubeide_1.17.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.linux64_1.1.0.202410170702/tools/arm-none-eabi/include/stdlib.h:94:15: note: expected 'void *' but argument is of type 'const char *'
+   94 | void    free (void *) _NOTHROW;
+      |               ^~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+../Core/Inc/main.h: At top level:
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  46264	    152	   4880	  51296	   c860	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 
+15:02:44 **** Incremental Build of configuration Debug for project space_rocks_test ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/SpaceShip.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/SpaceShip.d" -MT"Core/Src/SpaceShip.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/SpaceShip.o"
+arm-none-eabi-gcc "../Core/Src/asteroid.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/asteroid.d" -MT"Core/Src/asteroid.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/asteroid.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../Core/Src/stm32f1xx_hal_msp.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f1xx_hal_msp.d" -MT"Core/Src/stm32f1xx_hal_msp.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/stm32f1xx_hal_msp.o"
+arm-none-eabi-gcc "../Core/Src/stm32f1xx_it.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/stm32f1xx_it.d" -MT"Core/Src/stm32f1xx_it.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/stm32f1xx_it.o"
+arm-none-eabi-gcc "../Core/Lib/ST7789/st7789.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Core/Lib -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Lib/ST7789/st7789.d" -MT"Core/Lib/ST7789/st7789.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Lib/ST7789/st7789.o"
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/stm32f1xx_it.c:21:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/stm32f1xx_hal_msp.c:23:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Lib/ST7789/st7789.c:1:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+In file included from ../Core/Src/asteroid.c:1:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+In file included from ../Core/Inc/main.h:44,
+                 from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Inc/SpaceShip.h:5,
+                 from ../Core/Src/SpaceShip.c:1:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+In file included from ../Core/Inc/SpaceShip.h:8,
+                 from ../Core/Inc/main.h:43,
+                 from ../Core/Src/main.c:20:
+../Core/Inc/asteroid.h:747:39: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                       ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:61: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                             ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:83: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                   ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:105: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                         ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:127: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                                                                                                                               ^~~~~~~~~~~~~~~~~~~~
+In file included from ../Core/Lib/ST7789/st7789.h:15,
+                 from ../Core/Inc/asteroid.h:5:
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+../Core/Lib/ST7789/st7789.c: In function 'ST7789_Fill_Color':
+../Core/Lib/ST7789/st7789.c:212:42: warning: passing argument 1 of 'ST7789_WriteData' from incompatible pointer type [-Wincompatible-pointer-types]
+  212 |                         ST7789_WriteData(disp_buf, sizeof(disp_buf));
+      |                                          ^~~~~~~~
+      |                                          |
+      |                                          uint16_t * {aka short unsigned int *}
+../Core/Lib/ST7789/st7789.c:36:39: note: expected 'uint8_t *' {aka 'unsigned char *'} but argument is of type 'uint16_t *' {aka 'short unsigned int *'}
+   36 | static void ST7789_WriteData(uint8_t *buff, size_t buff_size)
+      |                              ~~~~~~~~~^~~~
+../Core/Lib/ST7789/st7789.c: In function 'ST7789_WriteString':
+../Core/Lib/ST7789/st7789.c:505:14: warning: passing argument 1 of 'free' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  505 |         free(str);
+      |              ^~~
+In file included from ../Core/Inc/main.h:35:
+/opt/st/stm32cubeide_1.17.0/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.linux64_1.1.0.202410170702/tools/arm-none-eabi/include/stdlib.h:94:15: note: expected 'void *' but argument is of type 'const char *'
+   94 | void    free (void *) _NOTHROW;
+      |               ^~~~~~
+../Core/Inc/main.h: At top level:
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+../Core/Inc/main.h:73:14: warning: 'getNumberString' declared 'static' but never defined [-Wunused-function]
+   73 | static char* getNumberString(uint16_t, uint8_t);
+      |              ^~~~~~~~~~~~~~~
+../Core/Inc/main.h:74:14: warning: 'setText' declared 'static' but never defined [-Wunused-function]
+   74 | static char* setText(const char*, uint8_t);
+      |              ^~~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+../Core/Inc/asteroid.h:747:18: warning: 'asteroids_array' defined but not used [-Wunused-variable]
+  747 | static uint16_t* asteroids_array[] = {image_data_asteroid1, image_data_asteroid2, image_data_asteroid3, image_data_asteroid4, image_data_asteroid5};
+      |                  ^~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "space_rocks_test.elf" @"objects.list"  -lm -mcpu=cortex-m3 -T"/home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/space_rocks_test/STM32F103RBTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="space_rocks_test.map" -Wl,--gc-sections -static -L../Core/Lib --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: space_rocks_test.elf
+ 
+arm-none-eabi-size  space_rocks_test.elf 
+arm-none-eabi-objdump -h -S space_rocks_test.elf  > "space_rocks_test.list"
+   text	   data	    bss	    dec	    hex	filename
+  46264	    152	   4880	  51296	   c860	space_rocks_test.elf
+Finished building: default.size.stdout
+ 
+Finished building: space_rocks_test.list
+ 

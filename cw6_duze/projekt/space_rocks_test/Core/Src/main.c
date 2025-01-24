@@ -158,7 +158,7 @@ int main(void)
 					break;
 
 				case 2 : // Game init
-					TIM3->PSC = 255;
+					TIM3->PSC = 127;
 					ST7789_Fill_Color(BLACK);
 
 					for (int i = 0; i < 6; i++) {

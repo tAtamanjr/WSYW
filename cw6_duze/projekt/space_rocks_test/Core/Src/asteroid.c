@@ -7,7 +7,7 @@ Asteroid newAsteroid(uint16_t posX) {
 		.posX = posX,
 		.posY = -ASTEROID_HEIGHT,
 		.speed = (uint16_t)getRNG(10, 30),
-		.body = asteroids_array[getRNG(0,2)],
+		.body = asteroids_array[getRNG(0,4)],
 		.move = move
 	};
 }
@@ -26,7 +26,7 @@ static void move(struct Asteroid *self) {
 		self->posY = -ASTEROID_HEIGHT;
 
 		self->posX = (uint16_t)getRNG(0, ST7789_WIDTH);
-		self->body = asteroids_array[getRNG(0,2)];
+		self->body = asteroids_array[getRNG(0,4)];
 		self->speed = (uint16_t)getRNG(10, 35);
 
 		return;

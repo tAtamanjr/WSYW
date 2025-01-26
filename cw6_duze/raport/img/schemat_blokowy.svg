@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1937"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   sodipodi:docname="schemat_blokowy.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1939"
+     pagecolor="#ffffff"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="1.8756036"
+     inkscape:cx="492.64142"
+     inkscape:cy="573.41542"
+     inkscape:window-width="1920"
+     inkscape:window-height="1051"
+     inkscape:window-x="0"
+     inkscape:window-y="29"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       type="xygrid"
+       id="grid2058" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1934" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:1"
+       id="rect2060"
+       width="40.303326"
+       height="53.142651"
+       x="91.10849"
+       y="125.74349" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.987453"
+       id="rect2060-9"
+       width="40.082302"
+       height="52.103157"
+       x="11.311611"
+       y="126.78926" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.593577"
+       id="rect2060-9-3"
+       width="30.30736"
+       height="24.899471"
+       x="177.5871"
+       y="123.98799" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:0.593577"
+       id="rect2060-9-3-6"
+       width="30.30736"
+       height="24.899471"
+       x="177.5871"
+       y="152.91895" />
+    <text
+       xml:space="preserve"
+       style="font-size:5.64444px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+       x="111.15855"
+       y="150.80493"
+       id="text2064"><tspan
+         sodipodi:role="line"
+         id="tspan2062"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+         x="111.15855"
+         y="150.80493">NUCELO</tspan><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+         x="111.15855"
+         y="157.86049"
+         id="tspan2066">F103RB</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:3.15995px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+       x="74.662521"
+       y="150.45174"
+       id="text2064-2"><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+         x="74.662521"
+         y="150.45174"
+         id="tspan2066-7">SPI2 MOSI (Simplex)</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:3.15995px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+       x="155.16478"
+       y="128.62111"
+       id="text2064-2-2"><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+         x="155.16478"
+         y="128.62111"
+         id="tspan2066-7-2">EXTI0 Interrupt (przycisk)</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:5.64444px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+       x="31.27656"
+       y="147.25284"
+       id="text2064-0"><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+         x="31.27656"
+         y="147.25284"
+         id="tspan2066-2">Ekran LCD</tspan><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+         x="31.27656"
+         y="154.3084"
+         id="tspan2531">ST7789</tspan><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+         x="31.27656"
+         y="161.36394"
+         id="tspan2533">320x240 px</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:5.64444px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+       x="192.58556"
+       y="163.30846"
+       id="text2064-0-6"><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+         x="192.58556"
+         y="163.30846"
+         id="tspan2533-7">Moduł </tspan><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+         x="192.58556"
+         y="170.36401"
+         id="tspan2577">dźwiękowy</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:4.29123px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.760257"
+       x="192.83089"
+       y="132.68291"
+       id="text2064-0-6-9"><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.760257"
+         x="192.83089"
+         y="132.68291"
+         id="tspan2577-0">Joystick</tspan><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.760257"
+         x="192.83089"
+         y="138.04695"
+         id="tspan2613">z przyciskiem</tspan><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.760257"
+         x="192.83089"
+         y="143.41098"
+         id="tspan2615">HW-504</tspan></text>
+    <path
+       sodipodi:type="star"
+       style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+       id="path2617"
+       inkscape:flatsided="false"
+       sodipodi:sides="3"
+       sodipodi:cx="46.867435"
+       sodipodi:cy="118.4117"
+       sodipodi:r1="2.6711617"
+       sodipodi:r2="1.3355805"
+       sodipodi:arg1="3.1415927"
+       sodipodi:arg2="4.1887902"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="m 44.196274,118.4117 2.003371,-1.15665 2.003371,-1.15665 0,2.3133 0,2.31329 -2.003371,-1.15665 z"
+       inkscape:transform-center-x="0.66779096"
+       inkscape:transform-center-y="-1.4918009e-06"
+       transform="translate(7.6913656,33.903123)" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.588801;stroke-dasharray:none;stroke-opacity:1"
+       d="M 90.497484,152.31482 H 55.894382"
+       id="path2619" />
+    <path
+       sodipodi:type="star"
+       style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+       id="path2617-5"
+       inkscape:flatsided="false"
+       sodipodi:sides="3"
+       sodipodi:cx="46.867435"
+       sodipodi:cy="118.4117"
+       sodipodi:r1="2.6711617"
+       sodipodi:r2="1.3355805"
+       sodipodi:arg1="3.1415927"
+       sodipodi:arg2="4.1887902"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="m 44.196274,118.4117 2.003371,-1.15665 2.003371,-1.15665 0,2.3133 0,2.31329 -2.003371,-1.15665 z"
+       inkscape:transform-center-x="0.66779096"
+       inkscape:transform-center-y="-1.4918009e-06"
+       transform="translate(87.715542,11.528596)" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.643818;stroke-dasharray:none;stroke-opacity:1"
+       d="M 177.29031,129.91087 H 135.91856"
+       id="path2619-9" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.15995px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+       x="155.36937"
+       y="135.70569"
+       id="text2064-2-2-8"><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+         x="155.36937"
+         y="135.70569"
+         id="tspan2066-7-2-9">ADC1 DMA CH1 (Y)</tspan></text>
+    <path
+       sodipodi:type="star"
+       style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+       id="path2617-5-7"
+       inkscape:flatsided="false"
+       sodipodi:sides="3"
+       sodipodi:cx="46.867435"
+       sodipodi:cy="118.4117"
+       sodipodi:r1="2.6711617"
+       sodipodi:r2="1.3355805"
+       sodipodi:arg1="3.1415927"
+       sodipodi:arg2="4.1887902"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="m 44.196274,118.4117 2.003371,-1.15665 2.003371,-1.15665 0,2.3133 0,2.31329 -2.003371,-1.15665 z"
+       inkscape:transform-center-x="0.66779096"
+       inkscape:transform-center-y="-1.4918009e-06"
+       transform="translate(87.715542,18.613165)" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.643818;stroke-dasharray:none;stroke-opacity:1"
+       d="M 177.29031,136.99544 H 135.91856"
+       id="path2619-9-3" />
+    <text
+       xml:space="preserve"
+       style="font-size:3.15995px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+       x="155.50238"
+       y="142.98552"
+       id="text2064-2-2-8-6"><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+         x="155.50238"
+         y="142.98552"
+         id="tspan2066-7-2-9-1">ADC1 DMA CH2 (X)</tspan></text>
+    <path
+       sodipodi:type="star"
+       style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+       id="path2617-5-7-2"
+       inkscape:flatsided="false"
+       sodipodi:sides="3"
+       sodipodi:cx="46.867435"
+       sodipodi:cy="118.4117"
+       sodipodi:r1="2.6711617"
+       sodipodi:r2="1.3355805"
+       sodipodi:arg1="3.1415927"
+       sodipodi:arg2="4.1887902"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="m 44.196274,118.4117 2.003371,-1.15665 2.003371,-1.15665 0,2.3133 0,2.31329 -2.003371,-1.15665 z"
+       inkscape:transform-center-x="0.66779096"
+       inkscape:transform-center-y="-1.4918009e-06"
+       transform="translate(87.715542,25.89302)" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.643818;stroke-dasharray:none;stroke-opacity:1"
+       d="M 177.2903,144.27529 H 135.91856"
+       id="path2619-9-3-9" />
+    <g
+       id="g2834"
+       transform="translate(-1.1118444)">
+      <text
+         xml:space="preserve"
+         style="font-size:3.15995px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+         x="153.26071"
+         y="162.61046"
+         id="text2064-2-2-8-6-3"><tspan
+           sodipodi:role="line"
+           style="text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.559832"
+           x="153.26071"
+           y="162.61046"
+           id="tspan2066-7-2-9-1-1">TIM2 PWM CH1</tspan></text>
+      <path
+         sodipodi:type="star"
+         style="fill:#000000;fill-opacity:1;stroke:none;stroke-width:1"
+         id="path2617-5-7-2-9"
+         inkscape:flatsided="false"
+         sodipodi:sides="3"
+         sodipodi:cx="46.867435"
+         sodipodi:cy="118.4117"
+         sodipodi:r1="2.6711617"
+         sodipodi:r2="1.3355805"
+         sodipodi:arg1="3.1415927"
+         sodipodi:arg2="4.1887902"
+         inkscape:rounded="0"
+         inkscape:randomized="0"
+         d="m 44.196274,118.4117 2.003371,-1.15665 2.003371,-1.15665 0,2.3133 0,2.31329 -2.003371,-1.15665 z"
+         inkscape:transform-center-x="-0.66779716"
+         inkscape:transform-center-y="-3.5514023e-06"
+         transform="rotate(180,111.29921,141.40484)" />
+      <path
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.643818;stroke-dasharray:none;stroke-opacity:1"
+         d="M 133.02366,164.42742 H 174.3954"
+         id="path2619-9-3-9-4" />
+    </g>
+  </g>
+</svg>

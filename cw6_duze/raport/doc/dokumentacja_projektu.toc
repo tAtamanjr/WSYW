@@ -1,0 +1,21 @@
+\babel@toc {polish}{}\relax 
+\contentsline {section}{\numberline {1}Cel projektu}{2}{section.1}%
+\contentsline {section}{\numberline {2}Założenia}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Pętla gry}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Sterowanie}{3}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Schemat układu}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Schemat blokowy}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Schemat połączeń}{4}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Schemat modułu dźwiękowego}{5}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Działanie programu}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Struktura programu}{6}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Pętla gry jako maszyna stanów}{7}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Realizacja elementów wizualnych i dźwiękowych}{9}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Losowa generacja poziomów}{9}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Wykrywanie kolizji i wyświetlanie grafik}{11}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Zdjęcia gotowego projektu}{12}{section.5}%
+\contentsline {section}{\numberline {6}Testy i omówienie rezultatów}{15}{section.6}%
+\contentsline {section}{\numberline {7}Napotkane problemy}{15}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Biblioteka ST7789}{15}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Prędkość przesyłu danych}{15}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Nieprzewidywalność poziomów}{15}{subsection.7.3}%

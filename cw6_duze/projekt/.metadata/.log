@@ -2847,3 +2847,21 @@ java.lang.IllegalStateException: Call stack for thread main
 
 !ENTRY com.st.stm32cube.ide.mcu.debug 4 0 2025-01-24 15:02:52.337
 !MESSAGE Existing sessions are:
+!SESSION 2025-01-26 17:24:02.774 -----------------------------------------------
+eclipse.buildId=Version 1.17.0
+java.version=21.0.3
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=linux, ARCH=x86_64, WS=gtk, NL=en_US
+Command-line arguments:  -os linux -ws gtk -arch x86_64
+
+!ENTRY org.eclipse.core.resources 2 10035 2025-01-26 17:24:06.052
+!MESSAGE The workspace exited with unsaved changes in the previous session; refreshing workspace to recover changes.
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 4 4 2025-01-26 17:24:08.635
+!MESSAGE CubeMX plugin appears to be active, Log4j initialization might be too late.
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 1 1 2025-01-26 17:24:08.635
+!MESSAGE Log4j2 initialized with config file /home/szymon/Documents/Politechnika/WSYW/wsyw24z-oleksandr_bolbat-szymon_bartosik/cw6_duze/projekt/.metadata/.log4j2.xml
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2025-01-26 17:24:12.583
+!MESSAGE Started RMI Server, listening on port 41337

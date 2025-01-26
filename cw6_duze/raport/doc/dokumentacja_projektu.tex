@@ -1,0 +1,454 @@
+\documentclass[11pt, hidelinks, a4paper]{article}
+
+\usepackage{fancyhdr}							% Nagłówek
+\usepackage[margin=1in]{geometry}				% Margines
+\usepackage{wrapfig}
+\usepackage{hyperref}							% Linki
+\usepackage{fix-cm}
+\usepackage{tikz}
+\usepackage[document]{ragged2e}
+\usepackage{graphicx}							% Grafiki
+\usepackage[polish]{babel}						% Język polski
+\usepackage[]{float}							% Umiesczanie grafik i tabel w dowolnych miejscach
+\usepackage{pdfpages}							% Wklejanie stron pdf
+\usepackage{tabularx}							% Tabele
+\usepackage{array}
+\usepackage{caption}							% Podpisy
+\usepackage[T1]{fontenc}							% Czcionki
+%\usepackage{subfig}								% Rysunki dzielone
+\usepackage{subcaption}							% Podpisy mniejszych grafik
+\usepackage{gensymb}							% Symbole
+\usepackage{listings}							% Wklejanie kodu
+\usepackage{color}								% Kolory
+\usepackage[justification=centering]{caption}	% Centrowanie podpisów
+\usepackage{times}
+
+% Definicje kolorów
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+% Ustawienia wklejanie kodu
+\lstset{frame=tb,
+	language=C,
+	aboveskip=3mm,
+	belowskip=3mm,
+	showstringspaces=false,
+	columns=flexible,
+	basicstyle={\small\ttfamily},
+	numbers=none,
+	numberstyle=\tiny\color{gray},
+	keywordstyle=\color{blue},
+	commentstyle=\color{dkgreen},
+	stringstyle=\color{mauve},
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=3
+}
+
+% Polskie znaki w kodzie
+\lstset{
+	literate={ą}{{\k a}}1
+	{Ą}{{\k A}}1
+	{ż}{{\. z}}1
+	{Ż}{{\. Z}}1
+	{ź}{{\' z}}1
+	{Ź}{{\' Z}}1
+	{ć}{{\' c}}1
+	{Ć}{{\' C}}1
+	{ę}{{\k e}}1
+	{Ę}{{\k E}}1
+	{ó}{{\' o}}1
+	{Ó}{{\' O}}1
+	{ń}{{\' n}}1
+	{Ń}{{\' N}}1
+	{ś}{{\' s}}1
+	{Ś}{{\' S}}1
+	{ł}{{\l}}1
+	{Ł}{{\L}}1
+}
+
+% Nagłówek
+\fancyhead[L]{Wstęp do systemów wbudowanych}
+\fancyhead[R]{26.01.2025}
+\pagestyle{fancy}
+
+% Wyłączenie dzielenia wyrazów
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+
+% Ustawienia kolumn tabeli
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\raggedleft\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+% Ścieżka do grafik
+\graphicspath{{../img}}
+
+% Domyśla szerokość grafik
+\def\var{0.85}
+
+\begin{document}
+	\justifying
+	\begin{titlepage}
+		\begin{center}
+			\huge
+			\vspace*{5cm}
+			\textbf{Dokumentacja projektu}\\
+			\vspace{0.5cm}
+				Gra zręcznościowa w stylu retro "Space Rocks"\\
+			\vspace{1.5cm}
+			\LARGE
+			Autorzy:\\
+			Szymon Bartosik\\
+			Aleksandr Bolbat\\
+			\vspace{0.5cm}
+			Prowadzący:\\
+			dr inż. Krzysztof Gołofit\\
+			\vfill
+			Wstęp do systemów wbudowanych\\
+			WEiTI Semestr V 2024Z\\
+		\end{center}
+	\end{titlepage}
+	
+	\tableofcontents
+	
+	\newpage
+
+	\section{Cel projektu}
+
+	Celem projektu było skonstruowanie prostej gry zręcznościowej w stylu retro dla jednego gracza opartej na mikrokontrolerze z rodziny STM32 oraz miniaturowym ekranie LCD. Gra zawiera efekty dźwiękowe oraz elementy losowe zapewniające element nieprzewidywalności. Gracz ma do dyspozycji element sterujący w postaci joysticka wyposażonego w zintegrowany przycisk.
+	\newline
+	Poglądowy koncept wyglądu gry został przedstawiony na poniższym rysunku. Inspiracja została zaczerpnięta z gier takich jak: "Space Invaders", "Raptor: Call of Shadows" oraz "Asteroids". Czerwone strzałki oznaczają kierunku ruchu - statek kosmiczny porusza się na boki i omija nadlatujące w dół ekranu asteroidy. Zderzenie z asteroidą oznacza koniec gry.
+	
+	Głównym celem gry będzie przeżycie jak najdłużej przez omijanie asteroid. Wynik końcowy będzie reprezentował ilość klatek gry jaka została wyświetlona zanim doszło do zderzenia statku z asteroidą.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{koncept.png}
+		\caption{Koncept gry}
+	\end{figure}
+	
+	\newpage
+	\section{Założenia}
+	
+	\subsection{Pętla gry}
+	Pętlę gry można przedstawić symbolicznie za pomocą poniższego schematu blokowego. Składa się ona z dwóch głównych stanów: menu i gra.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.45\textwidth]{schemat_gry.png}
+		\caption{Schemat blokowy gry}
+	\end{figure}
+	
+	\subsection{Sterowanie}
+	Użytkownik będzie mieć kontrolę nad statkiem kosmicznym, który będzie mógł się poruszać w dwóch osiach, a w momencie próby przejścia poza boczne krawędzie ekranu statek będzie teleportowany do przeciwnej krawędzi. Górna i dolna krawędź będą ograniczać ruch statku. Sterowanie będzie odbywać się za pomocą joysticka HW-504, którego wychylenie będzie konwertowane przez dwa kanały ADC przez DMA do postaci liczby stałoprzecinkowej. Wartości te będą odpowiednio skalowane i przetwarzane na ruch statku. Dane z joysticka będą również używane w menu głównym do wyboru poziomu, a do rozpoczęcia gry używany będzie przycisk zintegrowany z joystickiem.
+	
+	\section{Schemat układu}
+	
+	\subsection{Schemat blokowy}
+	
+	Poniższy rysunek ukazuje schemat blokowy układu. Pomiędzy elementami nie występuje sprzężenie zwrotne - komunikacja jest zawsze jednostronna. Ekran LCD otrzymuje dane do wyświetlenia przez peryferium SPI2 STM32F103 natomiast wszelkie dane o położeniach elementów i ich właściwościach są przechowywane w pamięci RAM mikrokontrolera. SPI2 działa z zegarem 32 MHz i komunikuje się z ekranem z szybkością 16Mb/s. Wykorzystywany jest standard Motoroli. Moduł dźwiękowy otrzymuje sygnał PWM o zadanej długości z licznika TIM2, który przez przerwania zlicza ilość impulsów PWM aby cały sygnał miał z góry określoną długość trwania. Joystick zawiera w sobie 2 potencjometry odpowiadające za przesunięcie położenia statku w osi X i Y oraz przycisk. Dane o położeniu potencjometrów są pobierane naprzemiennie przez 2 kanału ADC1 poprzez DMA i zapisywane do 2-elementowej tablicy uint16\_t. Wciśnięcie przycisku jest odczytywane za pomocą przerwania na linii EXTI0 i jest wyzwalane zboczem opadającym. Na tej linii został również włączony rezystor podciągający "pull-up".
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{schemat_blokowy.png}
+		\caption{Schemat blokowy układu}
+	\end{figure}
+	
+	\subsection{Schemat połączeń}
+	
+	Objaśnienia pinów ekranu:\\
+	- VCC - zasilanie sterownika\\
+	- GND - masa\\
+	- CS - wybór peryferium\\
+	- RESET - reset rejestrów sterownika\\
+	- DC - wybór dane/komenda\\
+	- MOSI - wejście danych SPI\\
+	- SCK - zegar SPI\\
+	- LED - zasilanie podświetlenia ekranu\\\\
+	Objaśnienia pinów josticka:\\
+	- VCC - zasilanie\\
+	- GND - masa\\
+	- SW - przycisk zwierający do masy\\
+	- VRx - wyjście napięcia z potencjometru osi X\\
+	- VRy - wyjście napięcia z potencjometru osi Y\\\\
+	Objaśnienia pinów modułu dźwiękowego:\\
+	- VCC - zasilanie (wymagany jest wyższy poziom napięcia niż napięcie sygnału)\\
+	- GND - masa\\
+	- INPUT - wejście sygnału PWM (tylko napięcia dodatnie).\\\\
+	
+	Na poniższym rysunku zaznaczone zostały połączenia w układzie. Nienarysowane wyprowadzenia oznaczają, że nie występuje tam żadne połączenie.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{schemat_polaczen.png}
+		\caption{Schemat połączeń układu}
+	\end{figure}
+	
+	\subsection{Schemat modułu dźwiękowego}
+	
+	Moduł dźwiękowy został skonstruowany samodzielnie. Jest to prosty układ kluczujący głośnik o dużej impedancji z możliwością regulacji głośności.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{schemat_audio.png}
+		\caption{Schemat modułu dźwiękowego}
+	\end{figure}
+	
+	\newpage
+	
+	\section{Działanie programu}
+	
+	\subsection{Struktura programu}
+	Program posiada podział odpowiedzialności zrealizowany przez złożenie z kilku podrzędnych plików zawierających prywatne jak i publiczne funkcje dołączonych do głównego pliku \textit{main}. Struktura została przedstawiona na poniższym rysunku.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{hierarchia.png}
+		\caption{Struktura składowych części programu}
+	\end{figure}
+
+	Kierunek strzałki oznacza czy elementy składowe pliku, czyli jego struktury i funkcje są używane w pliku który wskazuje strzałka. Plik ST7789.c jest plikiem zmodyfikowanej biblioteki do obsługi ekranu LCD przez SPI. Biblioteka została zaczerpnięta z repozytorium \href{https://github.com/Floyd-Fish/ST7789-STM32}{https://github.com/Floyd-Fish/ST7789-STM32}. Plik asteroid.c odpowiada za generację asteroid z losowymi parametrami oraz ich rysowanie. Plik SpaceShip.c zawiera algorytm wykrywania kolizji statku z asteroidami oraz zawiera funkcje rysujące statek. W pliku main.c zawarte są funkcje ustawiające liczniki, generujące liczby losowe,dźwięki oraz przetwarzające dane z ADC na koordynaty x i y przesunięcia statku. W tym pliku znajduje się również główna pętla zawierająca maszynę stanów w postaci struktury switch...case. 
+	
+	\newpage
+	\subsection{Pętla gry jako maszyna stanów}
+	Główna pętla programu będąca maszyną stanów została zaprezentowana poniżej.
+	\begin{lstlisting}[mathescape]
+		while (1)
+		{
+			if (nextFrameFlag == 1) {
+				switch(state) {
+					case 0 : // Menu init
+					TIM3->PSC = 63;
+					drawMenu();
+					counter = 0;
+					state = 1;
+					playSound(300,300);
+					while (sound_cycles_counter < sound_cycles);
+					playSound(400,300);
+					while (sound_cycles_counter < sound_cycles);
+					playSound(600,300);
+					case 1 : // Menu loop
+					if (positionShift(joystick).y < -(2000/2)/MOVEMENT_SENSITIVITY) {
+						seed = (seed + 1) % 1000;
+						
+						ST7789_WriteString(165, 170, getNumberString(seed,3), Font_11x18, GREEN, 0xFFFF);
+					}
+					else if (positionShift(joystick).y > (2000/2)/MOVEMENT_SENSITIVITY) {
+						if (seed == 0) seed = 999;
+						else seed--;
+						
+						ST7789_WriteString(165, 170, getNumberString(seed,3), Font_11x18, GREEN, 0xFFFF);
+					}
+					break;
+					
+					case 2 : // Game init
+					TIM3->PSC = 127;
+					ST7789_Fill_Color(BLACK);
+					
+					for (int i = 0; i < 6; i++) {
+						asteroid = newAsteroid((uint16_t)getRNG(0, ST7789_WIDTH));
+						asteroids[i] = asteroid;
+					}
+					
+					ship = newSpaceShip(asteroids);
+					
+					ship.appear(&ship);
+					state = 3;
+					case 3 : // Game loop
+					shift = positionShift(joystick);
+					ship.move(&ship, shift.x, shift.y);
+					if ((shift.x || shift.y) && (HAL_TIM_Base_GetState(&htim2) == HAL_TIM_STATE_READY) && state == 3) {
+						playSound(getRNG(300, 320),50);
+					}
+					for (int i = 0; i < 6; i++) {
+						asteroids[i].move(&asteroids[i]);
+					}
+					counter++;
+					break;
+					default:
+					state = 0;
+					break;
+				}
+				nextFrameFlag = 0;
+			}
+	\end{lstlisting}
+	
+	Na początku w stanie 0 inicjalizowane jest jednorazowo menu, po czym w następnym stanie 1 sprawdzane jest wychylenie joysticka i jest konwertowane na zmianę widocznego w menu numeru poziomu. Wyświetlany jest też wynik z poprzedniego podejścia oraz tytuł. Wciśnięcie przycisku uruchamie przerwanie EXTI0, które odtwarza dźwięk startu gry i zmienia stan na 2. W stanie 2 Ekran jest czyszczony i rysowany jest statek w początkowej pozycji \textit{ship.appear(\&ship)} oraz inicjalizowane są asteroidy \textit{asteroid = newAsteroid((uint16\_t)getRNG(0, ST7789\_WIDTH))} (w tym przypadku 6) z losowymi parametrami. Po incjalizacji gra przechodzi do stanu 3, czyli główna pętla gry. Tutaj sprawdzane jest wychylenie joysticka \textit{shift = positionShift(joystick)} i konwertowane na przesunięcie statku \textit{ship.move(\&ship, shift.x, shift.y)} oraz jeżeli takie przesunięcie nastąpiło - generowany jest dźwięk \textit{playSound(getRNG(300, 320),50)}. Każda asteroida jest przesuwana z indywidualną prędkością zależną od jej parametru zapisanego w strukturze. Wychylenie joysticka ma również wpływ dystans przesunięcia statku. W funkcji przesunięcia statku jako argument zawarty jest pointer do tablicy struktur asteroid gdzie w każdej strukturze zapisana jest ich pozycja. Uruchomienie tej funkcji jednocześnie uruchamia algorytm wykrywania kolizji i jeżeli taka została wykryta to funkcja ustawia globalny stan gry na 0 i rysowane jest menu, w którym wyświetli się wynik jako wartość zmiennej \textit{counter} określającej ilość klatek gry które zostały wygenerowane zanim doszło do kolizji.
+	\newline
+	\newline
+	Całą pętla działa synchronicznie z zegarem TIM3 ustawiającym flagę \textit{nextFrameFlag} na 1 przez przerwanie z częstotliwością około 10Hz, co zapewnia stałą prędkość działania gry.
+	\newpage
+	\subsection{Realizacja elementów wizualnych i dźwiękowych}
+	Wszystkie grafiki wykorzystane w grze są oryginalnymi dziełami autorów projektu. Zostały one utworzone za pomocą programu Inkscape, a następnie przekonwertowane do postaci jednowymiarowej bitmapy w postaci tablicy uint16\_t w C za pomocą programu LCD Image Converter. Przykładowy wygląd grafiki statku kosmicznego w programie został przedstawiony poniżej (w skróconej formie).
+	
+	\begin{lstlisting}[mathescape]
+		static const uint16_t image_data_ship[1248] = {
+			0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+			0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+			...};
+	\end{lstlisting}
+
+	Generacja dźwięku jest realizowana poniższą funkcją.
+	\begin{lstlisting}[mathescape]
+		void playSound(uint32_t frequency, uint32_t time) {
+			
+			uint32_t timerClock = 64000000;
+			uint32_t prescaler = timerClock / (frequency * 65535);
+			if (prescaler == 0) prescaler = 1;
+			
+			uint32_t timerFrequency = timerClock / prescaler;
+			uint32_t period = timerFrequency / frequency - 1;
+			
+			while (period > 65535) {
+				prescaler++;
+				timerFrequency = timerClock / prescaler;
+				period = timerFrequency / frequency - 1;
+			}
+			HAL_TIM_PWM_Stop_IT(&htim2, TIM_CHANNEL_1);
+			TIM2->PSC = prescaler - 1;
+			TIM2->ARR = period;
+			TIM2->CCR1 = period >> 1;
+			sound_cycles = time * frequency / 1000;
+			sound_cycles_counter = 0;
+			HAL_TIM_PWM_Start_IT(&htim2, TIM_CHANNEL_1);
+		}
+	\end{lstlisting}
+	Ustawione są w niej rejestry prescalera i wartości maksymalnej licznika tak aby osiągnąć zadaną częstotliwość PWM (uwzględnia, że rejestry są 16-bitowe) z wypełnieniem 50\%. Globalne zmienne \textit{sound\_cycles} oraz \textit{sound\_cycles\_counter} określają odpowiednio ilość okresów przebiegu oraz obecną ilość okresów. Po wykonaniu każdego okresu licznik TIM2 przechodzi do przerwania gdzie inkrementuje \textit{sound\_cycles\_counter} i sprawdza czy doszła do zadanej wartości. W ten sposób realizowane jest ustawianie długości trwania dźwięków argumentem \textit{time} w ms.
+	\newline
+	\newline
+	Dźwięki odgrywane są w następujących momentach:\\
+	- przejście do menu - stała sekwencja muzyczna (3 nuty o zwiększających się częstotliwościach)\\
+	- ruch statku - krótki impuls o losowej częstotliwości pomiędzy 300 Hz a 320 Hz\\
+	- wykrycie kolizji - dłuższy impuls 100 Hz\\
+	- start gry, czyli wciśnięcie przycisku w menu - dwa dłuższe impulsy 800 Hz z przerwą między nimi. 
+	
+	\subsection{Losowa generacja poziomów}
+	Jedną z głównych cech zaprojektowanej gry jest jej nieprzewidywalność. Wszystkie poziomy są generowane losowo. Po wybraniu poziomu z menu gry, który jest tak naprawdę ziarnem (seed) dla standardowego generatora liczb losowych języka C - rand(), losowane są następujące pola struktur określających asteroid: pozycja początkowa, prędkość, kształt. 
+	Sama funkcja losująca liczby została skonstruowana tak aby można było w łatwy sposób określić granice otrzymywanych liczb. Rozkład prawdopodobieństwa liczb jest równomierny. Poniżej została zapisana implementacja funkcji losującej wykorzystywanej w wielu miejscach programu.
+	\begin{lstlisting}[mathescape]
+		uint32_t getRNG(uint32_t lowerLimit, uint32_t upperLimit) {
+			return lowerLimit + rand() % (upperLimit - lowerLimit + 1);
+		}
+	\end{lstlisting}
+	Poniżej została zaprezentowana implementacja struktury asteroidy.
+	\begin{lstlisting}[mathescape]
+		typedef struct Asteroid {
+			uint16_t posX;
+			int16_t posY;
+			
+			uint16_t speed;
+			
+			const uint16_t *body;
+			
+			void (*move) (struct Asteroid *self);
+		} Asteroid;
+	\end{lstlisting}
+	Na początku gry asteroida jest inicjowana poniższą funkcją. Jak widać parametr \textit{speed} oraz \textit{body} są losowane z zadanego zakresu.
+	\begin{lstlisting}[mathescape]
+		Asteroid newAsteroid(uint16_t posX) {
+			return (Asteroid) {
+				.posX = posX,
+				.posY = -ASTEROID_HEIGHT,
+				.speed = (uint16_t)getRNG(10, 30),
+				.body = asteroids_array[getRNG(0,4)],
+				.move = move
+			};
+		}
+	\end{lstlisting}
+	Gdy asteroida dojdzie do końca ekranu uruchamiana jest poniższa część kodu, która losuje nowe parametry i ustawia asteroidę w górnej części ekranu.
+	\begin{lstlisting}[mathescape]
+			if (self->posY >= ST7789_HEIGHT) {
+			ST7789_Fill(self->posX, (uint16_t) self->posY, self->posX + ASTEROID_WIDTH, (uint16_t) (self->posY + ASTEROID_HEIGHT), BLACK);
+			self->posY = -ASTEROID_HEIGHT;
+			
+			self->posX = (uint16_t)getRNG(0, ST7789_WIDTH);
+			self->body = asteroids_array[getRNG(0,4)];
+			self->speed = (uint16_t)getRNG(10, 35);
+			
+				return;
+			}
+	\end{lstlisting}
+	Kształt asteroidy, czyli \textit{body} jest wybierany z tablicy wskaźników na tablice bitmap 30x30 px. Łącznie w grze występuje 5 kształtów asteroid, które są zdefiniowane w nagłówku \textit{asteroid.h}. Format bitmap asteroid jest identyczny jak w przypadku statku kosmicznego.
+	
+	\newpage
+	\subsection{Wykrywanie kolizji i wyświetlanie grafik}
+	Wyświetlanie grafik jest realizowane za pomocą biblioteki przeznaczonej do obsługi sterownika ST7789. Wykorzystane zostały funkcje \textit{ST7789\_DrawImage}, \textit{ST7789\_DrawPixel}, \textit{ST7789\_DrawFilledRectangle}, \textit{ST7789\_WriteString} oraz \textit{ST7789\_Fill\_Color}.
+	\newline
+	\newline
+	Przesyłanie informacji inicjowane jest w pętli głównej programu w każdej klatce, natomiast sam przesył danych realizowany jest przez DMA interfejsu SPI2. Rysowanie statku kosmicznego odbywa się przez dedykowaną funkcję \textit{ST7789\_DrawImage}, natomiast rysowanie asteroid odbywa się "piksel po pikselu" funkcją \textit{ST7789\_DrawPixel} ze względu na zastosowany algorytm wykrywania zderzeń i łatwiejszą obsługę tej funkcji.
+	\newline
+	\newline
+	Rysowanie obiektów i wykrywanie kolizji zajmuje najwięcej czasu obliczeń i jest to najbardziej obciążający proces w całym programie.
+	Rozwiązany ten problem został napisaniem logiki wyświetlania zmian położeń obiektów na ekranie bez zmiany tła gry. Napisana logika jest dość prosta, ponieważ polega na ukryciu wszystkich obiektów z ekranu funkcją \textit{ST7789\_DrawFilledRectangle} oraz ich wyświetlania w nowych położeniach. Takie podejście nie jest bardzo wydajne, jednak ze względu na ograniczony czas realizacji projektu bardziej skomplikowane algorytmy nie mogły być zastosowane. Za ten proces odpowiada każdy obiekt w grze indywidualnie, ponieważ w pamięci programu są one strukturami z wskaźnikami na funkcję poruszania, dlatego każda asteroida i statek kosmiczny działają niezależnie.
+	\newline
+	\newline
+	Wykrywaniem kolizji zajmuje się statek. Po tym jak wszystkie asteroidy zmienią swoje pozycje statek sprawdza za pomocą wskaźnika na tablicę asteroid dostępnych w grze czy jego obszar nie nakłada się na obszar asteroid lub odwrotnie. Najpierw zostaje sprawdzone czy jakiś piksel nie jest w miejscu gdzie może się znajdować grafika asteroidy. W przypadku gdy tak jest, dodatkowo zostaje sprawdzone czy faktycznie piksel statku musi być wyświetlony w miejscu ciała asteroidy czy jej tła, jeżeli nie jest to czarne tło obiektu tylko piksel innego koloru, statek zostaje wyświetlony bez żadnych dodatkowych sprawdzeń kolizji i następnie gra się kończy.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{rysowanie.jpeg}
+		\caption{Ilustracja algorytmu rysowania obiektów}
+	\end{figure}
+	
+	\newpage
+	
+	\section{Zdjęcia gotowego projektu}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\textwidth]{zdjecie_uklad.jpg}
+		\caption{Zbudowany układ}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\textwidth]{zdjecie_ekran.jpg}
+		\caption{Ekran z joystickiem zamontowane na podstawce plastikowej wydrukowanej na drukarce 3D}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\textwidth]{zdjecie_audio.jpg}
+		\caption{Zbudowany moduł audio}
+	\end{figure}
+		
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\textwidth, angle=270]{zdjecie_menu.jpg}
+		\caption{Menu gry}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.65\textwidth, angle=270]{zdjecie_gra3.jpg}
+		\caption{Przebieg gry}
+	\end{figure}
+
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.65\textwidth, angle=270]{zdjecie_gra2.jpg}
+		\caption{Zbliżenie na ekran gry}
+	\end{figure}
+		
+	\section{Testy i omówienie rezultatów}
+	Testy układu potwierdziły poprawne działanie ostatecznej wersji. Jako potencjalny punkt rozwoju projektu będzie możliwość ustalenia poziomu trudności czyli ilości asteroid generowanych na ekranie lub dodanie możliwości strzelania przez statek za pomocą przycisku, co mogłoby niszczyć asteroidy.
+	\newline
+	Test układu został nagrany i jest dostępny na repozytorium projektu pod linkiem \href{https://gitlab-stud.elka.pw.edu.pl/obolbat/wsyw24z-oleksandr_bolbat-szymon_bartosik}{https://gitlab-stud.elka.pw.edu.pl/obolbat/wsyw24z-oleksandr\_bolbat-szymon\_bartosik} w ścieżce: cw6\_duze/raport/vid/demo.mp4.
+	\section{Napotkane problemy}
+	\subsection{Biblioteka ST7789}
+	Użyta biblioteka do komunikacji z ekranem posiadała wiele problemów głównie związanych prawidłowym wyświetlaniem kolorów. Niektóre funkcje takie jak \textit{ST7789\_Fill\_Color} lub \textit{ST7789\_WriteString} z nieznanego powodu zawsze odwracały wszystkie bity 16-bitowego kodu koloru, dlatego na początku każdej z tych funkcji argument \textit{colors} został zanegowany, co rozwiązało problem. Innym niespodziewanym zachowaniem był odmienny format zapisu kolorów w funkcji \textit{ST7789\_DrawPixel}, gdzie wszystkie pozostałe funkcje przyjmowany dane o kolorach w formacie Big Endian to w tym przypadku funkcja wymagała danych w formacie Little Endian. Problem został rozwiązanym prostą zamianą kolejności bajtów, tak jak przedstawiono poniżej. 
+	
+	\begin{lstlisting}[mathescape]
+		color = (color << 8 | color >> 8);
+	\end{lstlisting}
+
+	\subsection{Prędkość przesyłu danych}
+	Wybrany ekran posiada 16-bitowe kolory, co jest zbyt dużą rozdzielczością jak na potrzeby tego prostego projektu. Tak duża ilość danych spowalnia komunikację, a dodatkowo szybkość rysowania jest zależna od ilości zmienianych pikseli. Aby gra działała ze stałą prędkością potrzebne jest spełnienie warunku: \(t_{rysowania}+ t_{obliczeń} < T_{taktowania}\), gdzie $T_{taktowania}$ to okres zegara taktującego całą grę (w naszym przypadku jest to TIM3). Bez spełnienia tego warunku gra przyśpiesza gdy na ekranie znajduje się mało asteroid i statek się nie porusza i spowalnia znacząco gdy statek jest w ruchu, ponieważ zajmuje dużą powierzchnię. Przez serię eksperymentów udało dobrać się częstotliwość taktowania gry na około 10Hz. Potencjalnymi rozwiązaniami tego problemu byłyby: używanie ekranu o mniejszej rozdzielczości kolorów lub monochromatycznego, komunikacja równoległa, różnicowy algorytm rysowania obiektów.
+	\subsection{Nieprzewidywalność poziomów}
+	Przez całkowicie losową generację poziomów czasami ułożenie asteroid jest takie, że ich ominięcie jest praktycznie niemożliwe. Jest to spowodowane brakiem jakichkolwiek zależności ograniczających położenia asteroid i jest to bardziej widoczne im więcej asteroid występuje w grze.
+	
+\end{document}

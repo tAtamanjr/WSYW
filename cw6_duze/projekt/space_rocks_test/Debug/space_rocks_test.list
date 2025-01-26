@@ -2236,9 +2236,9 @@ int main(void)
  8000f90:	e089      	b.n	80010a6 <main+0x292>
 
 				case 2 : // Game init
-					TIM3->PSC = 127;
+					TIM3->PSC = 255;
  8000f92:	4b4c      	ldr	r3, [pc, #304]	@ (80010c4 <main+0x2b0>)
- 8000f94:	227f      	movs	r2, #127	@ 0x7f
+ 8000f94:	22ff      	movs	r2, #255	@ 0xff
  8000f96:	629a      	str	r2, [r3, #40]	@ 0x28
 					ST7789_Fill_Color(BLACK);
  8000f98:	2000      	movs	r0, #0
@@ -2862,8 +2862,8 @@ static void MX_TIM2_Init(void)
   sConfigOC.Pulse = 19999;
  8001362:	f644 631f 	movw	r3, #19999	@ 0x4e1f
  8001366:	60bb      	str	r3, [r7, #8]
-  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
- 8001368:	2300      	movs	r3, #0
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_LOW;
+ 8001368:	2302      	movs	r3, #2
  800136a:	60fb      	str	r3, [r7, #12]
   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
  800136c:	2300      	movs	r3, #0
@@ -3139,9 +3139,9 @@ static void MX_GPIO_Init(void)
  8001506:	f001 fee3 	bl	80032d0 <HAL_GPIO_WritePin>
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6|GPIO_PIN_7, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_7, GPIO_PIN_RESET);
  800150a:	2200      	movs	r2, #0
- 800150c:	21c0      	movs	r1, #192	@ 0xc0
+ 800150c:	2180      	movs	r1, #128	@ 0x80
  800150e:	4836      	ldr	r0, [pc, #216]	@ (80015e8 <MX_GPIO_Init+0x168>)
  8001510:	f001 fede 	bl	80032d0 <HAL_GPIO_WritePin>
 
@@ -3231,9 +3231,9 @@ static void MX_GPIO_Init(void)
  8001592:	4814      	ldr	r0, [pc, #80]	@ (80015e4 <MX_GPIO_Init+0x164>)
  8001594:	f001 fd18 	bl	8002fc8 <HAL_GPIO_Init>
 
-  /*Configure GPIO pins : PC6 PC7 */
-  GPIO_InitStruct.Pin = GPIO_PIN_6|GPIO_PIN_7;
- 8001598:	23c0      	movs	r3, #192	@ 0xc0
+  /*Configure GPIO pin : PC7 */
+  GPIO_InitStruct.Pin = GPIO_PIN_7;
+ 8001598:	2380      	movs	r3, #128	@ 0x80
  800159a:	613b      	str	r3, [r7, #16]
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
  800159c:	2301      	movs	r3, #1
